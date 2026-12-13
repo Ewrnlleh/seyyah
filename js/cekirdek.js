@@ -177,6 +177,42 @@
     tik() { this.cal([[1200, 0.04]]); }
   };
 
+  /* ---------- Paylaşma: telefonda paylaşım menüsü, bilgisayarda panoya kopyalama ---------- */
+  Z.siteAdresi = () => (location.protocol.startsWith("http") ? location.origin + location.pathname : "https://ewrnlleh.github.io/seyyah/");
+  Z.paylas = async function (metin) {
+    try {
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+        await navigator.share({ text: metin });
+        return;
+      }
+      await navigator.clipboard.writeText(metin);
+      Z.toast("📋 Sonuç panoya kopyalandı; istediğin yere yapıştırabilirsin.");
+    } catch (e) {
+      if (e && e.name === "AbortError") return; // kullanıcı paylaşımı kapattı
+      window.prompt("Kopyalayıp paylaş:", metin);
+    }
+  };
+
+  /* ---------- Tema: gündüz (kâğıt) / gece atlası ---------- */
+  Z.tema = {
+    al() {
+      const k = Z.kayit.al("tema", null);
+      return k || (matchMedia("(prefers-color-scheme: dark)").matches ? "gece" : "gunduz");
+    },
+    uygula(t) {
+      document.documentElement.dataset.tema = t;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = t === "gece" ? "#121b26" : "#efe5cf";
+    },
+    degistir() {
+      const yeni = Z.tema.al() === "gece" ? "gunduz" : "gece";
+      Z.kayit.yaz("tema", yeni);
+      Z.tema.uygula(yeni);
+      return yeni;
+    }
+  };
+  Z.tema.uygula(Z.tema.al());
+
   /* ---------- Bildirim ve konfeti ---------- */
   let toastZamani;
   Z.toast = function (mesaj) {
@@ -335,7 +371,8 @@
             h.not ? Z.el("span", { class: "not" }, h.not) : null))
         ) : null,
         Z.el("div", { class: "sonuc-butonlar" },
-          Z.el("button", { class: "btn " + tanim.kategori, type: "button", onclick: s.tekrar }, "↻ Tekrar oyna"),
+          s.paylas ? Z.el("button", { class: "btn tar", type: "button", onclick: () => Z.paylas(s.paylas) }, "📤 Sonucu paylaş") : null,
+          Z.el("button", { class: "btn " + (tanim.kategori === "ozel" ? "" : tanim.kategori), type: "button", onclick: s.tekrar }, "↻ Tekrar oyna"),
           Z.el("button", { class: "btn ikincil", type: "button", onclick: () => Z.rotaCiz() }, "⚙ Ayarları değiştir"),
           Z.el("a", { class: "btn ikincil", href: "#/" }, "🏠 Oyunlar"))
       )

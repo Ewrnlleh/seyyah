@@ -40,6 +40,8 @@ alınır, böylece internet olmadan da oynanır. Service worker yalnızca `http(
 | 🧺 Nerede Ne Meşhur? | Lezzetleri, doğa harikalarını ve tarihî yerleri illeriyle eşleştir. |
 | 📊 Büyükten Küçüğe | Ülkeleri nüfusa ya da yüzölçümüne göre sırala. |
 | 🌐 Örgütler ve Üyeleri | NATO, AB, G20, Türk Devletleri Teşkilatı, BM Güvenlik Konseyi, Arap Birliği: kim üye? |
+| 🧱 Komşular | Hangi ülke kimle sınır komşusu, hangisi değil? Komşuluklar harita verisinden hesaplanır. |
+| 💱 Para ve Dil | Ülkelerin para birimlerini ve resmî dillerini bul (Japonya–Japonca gibi kolay olanlar sorulmaz). |
 
 **Tarih**
 
@@ -50,12 +52,30 @@ alınır, böylece internet olmadan da oynanır. Service worker yalnızca `http(
 | 👑 Padişahlar ve Devletler | Osmanlı padişahlarını ve Türk devletlerini doğru sıraya diz. |
 | 👤 Kim Kimdir? | İpuçlarından tarihteki ünlü kişiyi bul. |
 | 🤝 Antlaşmalar ve Savaşlar | Savaşı, antlaşmayı ve karşı tarafı eşleştir. |
+| 🏺 Dünya Mirası | UNESCO Dünya Mirası alanlarını Türkiye ya da dünya haritasında bul. |
 
 Her cevaptan sonra kısa bir bilgi notu çıkar. Oyun sonunda yanlışların bir
 "Bunları tekrar et" listesinde toplanır.
 
 **📅 Günün Soruları:** Her gün herkese aynı 5 soru (başkent, plaka, kişi, antlaşma, meşhur).
-Her gün çözdükçe seri büyür; ilk çözüş 1,5 kat XP getirir.
+Her gün çözdükçe seri büyür; ilk çözüş 1,5 kat XP getirir. Sonuç 🟩🟥 kareleriyle paylaşılabilir
+(telefonda paylaşım menüsü, bilgisayarda panoya kopyalama).
+
+**⚔️ Düello:** Aynı cihazda iki kişi sırayla soru cevaplar. En çok doğru yapan kazanır; eşitlikte
+hız bonusu belirler.
+
+## Seyahat Defteri
+
+📔 Defter sayfası, öğrendiklerini haritaya boyar: hangi ülkeleri ve illeri keşfettin, hangilerini
+öğrendin, hangi kıtada ne kadar ilerledin, hangi sorularda zorlanıyorsun. Aynı sayfadan bütün
+ilerlemeni (XP, rekorlar, rozetler, öğrenme kayıtları) bir JSON dosyasına **yedekleyip** başka bir
+cihazda **geri yükleyebilirsin**.
+
+## Gece atlası
+
+Başlıktaki 🌙 düğmesi koyu temaya geçirir. Seçim kaydedilir; hiç seçilmediyse cihazın açık/koyu
+ayarı izlenir. Renkler `css/style.css` içindeki değişkenlerden gelir; gece teması bu değişkenleri
+`[data-tema="gece"]` altında yeniden tanımlar.
 
 ## Akıllı tekrar
 
@@ -88,6 +108,8 @@ Bütün içerik `js/veri/` klasöründe, düz listeler hâlinde durur:
 - **Antlaşmalar ve savaşlar:** `js/veri/antlasmalar.js` (ad, yıl, A/S, karşı taraf, açıklama, savaşlarda sonunda imzalanan antlaşma).
 - **Şehirler:** `js/veri/sehirler.js` (ad, ülke, kıta, enlem, boylam, kısa bilgi). Başkentleri eklemeyin; onlar Başkent Avı'nda.
 - **Sıralamalar:** `js/veri/siralamalar.js` (padişahlar tahta çıkış sırasıyla, Türk devletleri kuruluş yılıyla, ülkelerin yaklaşık nüfus ve yüzölçümü).
+- **Dünya Mirası:** `js/veri/miras.js` (Türkiye ve dünya listeleri: kimlik, ad, ülke, enlem, boylam, bilgi, K/D tür).
+- **Para ve dil:** `js/veri/paradil.js` (`"Ülke": [para, dil, isteğe bağlı öteki resmî diller]`). Birden çok resmî dili olan ülkelerde dil `null` bırakılır.
 - **Örgütler:** `js/veri/orgutler.js` (ad, kuruluş yılı, açıklama, üyeler; `haric` listesindeki ülkeler, örneğin gözlemciler, "üye değil" şıkkı yapılmaz).
 - **Tarih olayları:** `js/veri/olaylar.js`, şu biçimde:
 
@@ -102,7 +124,7 @@ Bütün içerik `js/veri/` klasöründe, düz listeler hâlinde durur:
 ## Yeni oyun eklemek
 
 1. `js/oyunlar/` içinde yeni bir dosya aç ve oyunu `Z.oyunEkle({ id, ad, ikon, kategori, aciklama, baslat })`
-   ile kaydet (`kategori`: `"cog"` ya da `"tar"`).
+   ile kaydet (`kategori`: `"cog"` ya da `"tar"`; ana sayfada ayrı kartla gösterilenler `"ozel"`).
 2. Dosyayı `index.html` içinde diğer oyunların yanına `<script>` olarak ekle.
 3. Çoktan seçmeli bir oyunsa hazır motoru kullan: `Z.coktanSecmeli(sahne, tanim, { sorular, sure, tekrar })`.
    Örnek olarak `js/oyunlar/baskentler.js` dosyasına bakabilirsin.

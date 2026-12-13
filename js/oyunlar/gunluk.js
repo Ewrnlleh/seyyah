@@ -63,6 +63,20 @@
     }
   ];
 
+  // Düello gibi başka oyunlar da aynı soru üreticilerini kullanır
+  Z.soruUreticileri = {
+    cog: [URETICILER[0], URETICILER[1], URETICILER[4]],
+    tar: [URETICILER[2], URETICILER[3]]
+  };
+
+  /* Paylaşılacak metin: Wordle gibi renkli kareler */
+  function paylasimMetni(tarih, kutular, seri) {
+    const [y, a, gun] = tarih.split("-");
+    const dogru = [...kutular].filter((k) => k === "🟩").length;
+    return `🧭 Seyyah · Günün Soruları ${gun}.${a}.${y}\n${kutular} ${dogru}/5` +
+      (seri > 1 ? ` · 🔥 ${seri} gün` : "") + `\n${Z.siteAdresi()}`;
+  }
+
   /* Bugünün 5 sorusu: Math.random geçici olarak tarihe bağlı üreteçle değiştirilir */
   function bugununSorulari(tarih) {
     const eski = Math.random;
@@ -85,7 +99,11 @@
     const g = Z.kayit.al("gunluk", {});
     const bugun = Z.rozetler.bugun();
     const seri = g.son === bugun || g.son === dun() ? g.seri || 0 : 0;
-    return { cozuldu: g.son === bugun, seri, enIyi: g.enIyi || 0, puan: g.son === bugun ? g.puan : null };
+    const cozuldu = g.son === bugun;
+    return {
+      cozuldu, seri, enIyi: g.enIyi || 0, puan: cozuldu ? g.puan : null,
+      paylas: cozuldu && g.kutular ? paylasimMetni(bugun, g.kutular, seri) : null
+    };
   };
 
   function baslat(sahne) {
@@ -97,12 +115,16 @@
       bitince(s) {
         const g = Z.kayit.al("gunluk", {});
         if (g.son === bugun) {
-          return { xp: 0, yorum: "Bugünün sorularını zaten çözmüştün. Yarın yeni sorular seni bekliyor! 📅" };
+          // Tekrar çözüşte ilk çözüşün sonucu paylaşılır
+          return { xp: 0, paylas: g.kutular ? paylasimMetni(bugun, g.kutular, g.seri) : null,
+            yorum: "Bugünün sorularını zaten çözmüştün. Yarın yeni sorular seni bekliyor! 📅" };
         }
         const seri = g.son === dun() ? (g.seri || 0) + 1 : 1;
-        Z.kayit.yaz("gunluk", { son: bugun, seri, enIyi: Math.max(seri, g.enIyi || 0), puan: s.puan });
+        const kutular = s.sonuclar.map((x) => (x.dogru ? "🟩" : "🟥")).join("");
+        Z.kayit.yaz("gunluk", { son: bugun, seri, enIyi: Math.max(seri, g.enIyi || 0), puan: s.puan, kutular });
         return {
           xp: s.puan * 1.5,
+          paylas: paylasimMetni(bugun, kutular, seri),
           ek: s.ek.concat([["günlük seri", "📅 " + seri + " gün"]]),
           yorum: seri > 1 ? `${seri} gündür her gün buradasın, harika! Yarın yine gel. 🔥` : "Yarın yeni sorular gelecek; her gün çözüp serini büyüt! 📅"
         };

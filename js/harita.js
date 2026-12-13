@@ -57,6 +57,51 @@
       });
   }
 
+  /* ---------- Kara komşuları ----------
+     TopoJSON'da iki ülkenin ortak sınırı aynı "yay" ile çizilir; ortak yayı olan ülkeler komşudur.
+     Uzak denizaşırı topraklardan doğan komşulukları (Fransa–Brezilya gibi) saymamak için
+     ortak yay en az birinin ana kara parçasında olmalı. Sonuç: Map(ülke no → Set(komşu no)) */
+  let komsuSozu = null;
+  const DENIZASIRI = new Set(["250-076", "250-740"]); // Fransız Guyanası üzerinden
+  H.komsuluklar = function () {
+    if (komsuSozu) return komsuSozu;
+    komsuSozu = fetch(ADRES).then((r) => r.json()).then((topo) => {
+      const sahipler = new Map(); // yay → [{ id, ana }]
+      topo.objects.countries.geometries.forEach((g) => {
+        if (g.type !== "Polygon" && g.type !== "MultiPolygon") return;
+        const poligonlar = g.type === "Polygon" ? [g.arcs] : g.arcs;
+        const boy = (p) => p[0].reduce((t, d) => t + topo.arcs[d < 0 ? ~d : d].length, 0);
+        const ana = poligonlar.reduce((a, p) => (boy(p) > boy(a) ? p : a), poligonlar[0]);
+        poligonlar.forEach((p) => p.forEach((halka) => halka.forEach((d) => {
+          const y = d < 0 ? ~d : d;
+          if (!sahipler.has(y)) sahipler.set(y, []);
+          sahipler.get(y).push({ id: g.id, ana: p === ana });
+        })));
+      });
+      const komsu = new Map();
+      const ekle = (a, b) => {
+        if (!komsu.has(a)) komsu.set(a, new Set());
+        komsu.get(a).add(b);
+      };
+      sahipler.forEach((s) => {
+        for (let i = 0; i < s.length; i++) {
+          for (let j = i + 1; j < s.length; j++) {
+            const [a, b] = [s[i], s[j]];
+            if (a.id === b.id || !(a.ana || b.ana)) continue;
+            if (DENIZASIRI.has(a.id + "-" + b.id) || DENIZASIRI.has(b.id + "-" + a.id)) continue;
+            ekle(a.id, b.id);
+            ekle(b.id, a.id);
+          }
+        }
+      });
+      return komsu;
+    }).catch((e) => {
+      komsuSozu = null;
+      throw e;
+    });
+    return komsuSozu;
+  };
+
   /* 180. boylamı geçen halkaları (Rusya'nın doğu ucu, Fiji...) iki yakaya böl;
      yoksa haritayı boydan boya kesen yatay çizgiler oluşur.
      Her parça harita kenarında başlar ve biter, böylece kapanış çizgisi kenarda kalır. */

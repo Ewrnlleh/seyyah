@@ -6,7 +6,9 @@
      sorular: [{ ust, metin | dugum, secenekler, cevap, bilgi, hataSoru, anahtar }],
      (anahtar verilirse cevap akıllı tekrar için kaydedilir)
      sure: soru başına saniye (0 = süresiz),
-     tekrar: aynı ayarlarla yeniden başlatan fonksiyon
+     tekrar: aynı ayarlarla yeniden başlatan fonksiyon,
+     sayaclar(i, sonuclar): isteğe bağlı; üst sayaçları kendin belirlemek için (ör. düello),
+     bitince(s): isteğe bağlı; s.sonuclar = [{ dogru, kazanc, hiz }] soru sırasıyla
    })
    ========================================================== */
 (function () {
@@ -19,6 +21,7 @@
     let i = 0, puan = 0, dogruSayisi = 0, seri = 0, enIyiSeri = 0;
     let cevaplandi = false, zamanId = null, kalan = 0;
     const hatalar = [];
+    const sonuclar = []; // soru başına sonuç (paylaşma ve düello için)
 
     const ust = Z.oyunUst(tanim);
     const cubuk = Z.el("div", { class: "zaman-dolu" });
@@ -30,6 +33,7 @@
     sahne.replaceChildren(ust.kok, zamanCubugu, soruKart, secenekKutu, bilgiYeri);
 
     function sayaclariGuncelle() {
+      if (ayar.sayaclar) return ust.ayarla(ayar.sayaclar(i, sonuclar));
       ust.ayarla({ soru: `${Math.min(i + 1, sorular.length)}/${sorular.length}`, puan });
       ust.seri(seri);
     }
@@ -81,11 +85,11 @@
       });
 
       let kazanc = 0;
+      const hizBonusu = dogru && sure ? Math.ceil((kalan / sure) * 5) : 0;
       if (dogru) {
         seri++;
         enIyiSeri = Math.max(enIyiSeri, seri);
         dogruSayisi++;
-        const hizBonusu = sure ? Math.ceil((kalan / sure) * 5) : 0;
         kazanc = 10 + hizBonusu + Math.min(seri - 1, 5) * 2;
         puan += kazanc;
         Z.ses.dogru();
@@ -94,6 +98,7 @@
         hatalar.push({ soru: s.hataSoru || s.metin, cevap: s.cevap, not: s.bilgi });
         Z.ses.yanlis();
       }
+      sonuclar.push({ dogru, kazanc, hiz: hizBonusu });
       sayaclariGuncelle();
 
       const sonMu = i === sorular.length - 1;
@@ -126,6 +131,7 @@
         toplam: sorular.length,
         hatalar,
         ek: [["en uzun seri", "🔥 " + enIyiSeri]],
+        sonuclar,
         tekrar: ayar.tekrar
       };
       if (ayar.bitince) Object.assign(s, ayar.bitince(s) || {}); // ör. günün sorusu serisi

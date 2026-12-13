@@ -131,7 +131,7 @@
         const a = svg.getScreenCTM().a; // 1 SVG birimi kaç piksel
         isaretKatmani.appendChild(Z.svg("text", {
           x: k.x + k.w / 2, y: k.y + k.h / 2 + 5 / a, class: "harita-etiket",
-          "font-size": 14 / a, "stroke-width": 3.5 / a, fill: renk
+          "font-size": 14 / a, "stroke-width": 3.5 / a, style: "fill:" + renk
         }, yazi));
       }
 
@@ -182,7 +182,7 @@
           halka(hedef.no);
           hatalar.push({ soru: "🗺️ " + hedef.ad, cevap: hedef.kita + " · başkenti " + hedef.baskent, not: hedef.not });
         }
-        etiket(hedef.no, hedef.ad, "#1f4d29");
+        etiket(hedef.no, hedef.ad, "var(--dogru)");
         ust.ayarla({ puan });
         ust.seri(seri);
         sonucYazi.replaceChildren(
@@ -204,7 +204,7 @@
         deneme++;
         (yollar.get(id) || [p]).forEach((x) => x.classList.add("yanlis"));
         const ad = adBul(id, p.ingAd);
-        etiket(id, ad, "#8e2a15", p);
+        etiket(id, ad, "var(--yanlis)", p);
         Z.ses.yanlis();
         if (deneme >= 2) {
           coz(false);
