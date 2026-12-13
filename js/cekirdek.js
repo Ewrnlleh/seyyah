@@ -240,6 +240,12 @@
     };
   };
 
+  function zayifSatiri(id) {
+    const n = Z.ogrenme ? Z.ogrenme.zayifSayisi(id) : 0;
+    return n ? Z.el("p", { class: "tekrar-notu" },
+      `🔁 Akıllı tekrar: son oyunlarda yanlış yaptığın ${n} soru bu oyunda daha sık karşına çıkacak.`) : null;
+  }
+
   /* ---------- Kurulum ekranı (mod seçimi) ----------
      gruplar: [{ id, baslik, secimler: [{ id, ad }] }] */
   Z.kurulum = function (sahne, tanim, gruplar, baslat) {
@@ -283,7 +289,8 @@
         Z.el("div", { class: "baslat-satir" },
           baslatBtn,
           Z.el("span", { class: "rekor-satir" },
-            rekor ? "🏆 En iyi puanın: " + rekor : "Henüz rekorun yok. İlk rekoru sen kır!"))
+            rekor ? "🏆 En iyi puanın: " + rekor : "Henüz rekorun yok. İlk rekoru sen kır!")),
+        zayifSatiri(tanim.id)
       )
     );
     baslatBtn.focus();
@@ -297,6 +304,7 @@
     if (yeniRekor) Z.kayit.yaz("rekor:" + tanim.id, s.puan);
     const kazanilan = Math.round(s.xp != null ? s.xp : s.puan);
     Z.xpEkle(kazanilan);
+    if (Z.rozetler) Z.rozetler.oyunBitti(tanim, s);
 
     const oran = s.toplam ? s.dogru / s.toplam : 0;
     const yorum = s.yorum || (

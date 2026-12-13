@@ -90,7 +90,7 @@
     function kur(h) {
       const { svg, isaretKatmani } = haritaKur(kap, h);
       const havuz = VERI.iller.filter((il) => secim.bolge === "tumu" || il.bolge === secim.bolge);
-      const sorular = Z.sec(havuz, Math.min(10, havuz.length));
+      const sorular = Z.akilliSec(tanim.id, havuz, Math.min(10, havuz.length), (il) => il.plaka);
       const sonuclar = [];
       let i = 0, puan = 0, cozuldu = false;
 
@@ -115,6 +115,7 @@
         const kazanc = km <= 10 ? 100 : Math.round(100 * Math.exp(-(km - 10) / 150));
         puan += kazanc;
         sonuclar.push({ il, km, kazanc });
+        Z.ogrenme.kaydet(tanim.id, il.plaka, km <= 50);
 
         const a = svg.getScreenCTM().a; // 1 SVG birimi kaç piksel
         isaretKatmani.append(

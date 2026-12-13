@@ -39,7 +39,7 @@
     const cagSinirlari = new Set(VERI.caglar.map((c) => c.bas));
     const havuz = VERI.olaylar.filter((o) => !o.bilgi.includes("~") && !cagSinirlari.has(o.yil) &&
       (secim.kategori === "karisik" || o.kategori === secim.kategori));
-    const sorular = Z.sec(havuz, Math.min(TUR, havuz.length));
+    const sorular = Z.akilliSec(tanim.id, havuz, Math.min(TUR, havuz.length), (o) => o.id);
     const sonuclar = [];
     let i = 0, puan = 0, cozuldu = false, tahminEt = null;
     const kart = Z.el("div", { class: "yil-kart" });
@@ -74,6 +74,7 @@
         cozuldu = true;
         const fark = Math.abs(deger - o.yil);
         const kazanc = puanHesapla(fark, cag);
+        Z.ogrenme.kaydet(tanim.id, o.id, kazanc >= 60);
         puan += kazanc;
         sonuclar.push({ o, fark, kazanc });
         ust.ayarla({ puan });

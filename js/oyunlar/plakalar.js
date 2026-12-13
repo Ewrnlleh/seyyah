@@ -84,8 +84,8 @@
     const tumu = secim.bolge === "tumu" || secim.tip === "bolge";
     const havuz = VERI.iller.filter((il) => tumu || il.bolge === secim.bolge);
     const tipler = secim.bolge === "tumu" ? ["plaka-il", "il-plaka", "bolge"] : ["plaka-il", "il-plaka"];
-    const sorular = Z.sec(havuz, Math.min(10, havuz.length)).map((il) =>
-      soruUret(il, secim.tip === "karisik" ? Z.rastgele(tipler) : secim.tip));
+    const sorular = Z.akilliSec(tanim.id, havuz, Math.min(10, havuz.length), (il) => il.plaka).map((il) =>
+      Object.assign(soruUret(il, secim.tip === "karisik" ? Z.rastgele(tipler) : secim.tip), { anahtar: il.plaka }));
 
     Z.coktanSecmeli(sahne, tanim, {
       sorular,

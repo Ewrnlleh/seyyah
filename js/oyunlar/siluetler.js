@@ -93,7 +93,7 @@
     hazirla().then((sekiller) => {
       const uygun = VERI.ulkeler.filter((u) => sekiller.has(u.ad));
       const havuz = uygun.filter((u) => VERI.kitaUyar(u, secim.kita));
-      const sorular = Z.sec(havuz, Math.min(10, havuz.length)).map((u) => {
+      const sorular = Z.akilliSec(tanim.id, havuz, Math.min(10, havuz.length), (u) => u.ad).map((u) => {
         // Çeldiriciler aynı kıtadan (şekiller ayırt edilebilir olsun diye silüeti olanlardan)
         const komsular = uygun.filter((x) => x.kita === u.kita && x !== u).map((x) => x.ad);
         return {
@@ -101,6 +101,7 @@
           dugum: siluet(sekiller.get(u.ad)),
           secenekler: Z.secenekler(u.ad, komsular.length >= 3 ? komsular : uygun.map((x) => x.ad).filter((a) => a !== u.ad)),
           cevap: u.ad,
+          anahtar: u.ad,
           bilgi: `${u.ad} · ${u.kita} · Başkenti: ${u.baskent}.` + (u.not ? " " + u.not : ""),
           hataSoru: Z.el("span", { class: "siluet-mini" },
             Z.svg("svg", { viewBox: sekiller.get(u.ad).viewBox }, Z.svg("path", { d: sekiller.get(u.ad).d })))

@@ -111,7 +111,7 @@
       const enAz = Math.max(gorunum.w * 0.006, 6 / piksel);
       const adaylar = VERI.ulkeler.filter((v) => v.no && VERI.kitaUyar(v, secim.kita) &&
         anaKutu.has(v.no) && anaKutu.get(v.no).w + anaKutu.get(v.no).h >= enAz);
-      const sorular = Z.sec(adaylar, Math.min(TUR, adaylar.length));
+      const sorular = Z.akilliSec(tanim.id, adaylar, Math.min(TUR, adaylar.length), (v) => v.ad);
 
       kap.replaceChildren(svg);
       H.yakinlastirma(svg, kap, gorunum);
@@ -165,6 +165,7 @@
         cozuldu = true;
         svg.classList.remove("oynanabilir");
         const hedef = sorular[i];
+        Z.ogrenme.kaydet(tanim.id, hedef.ad, dogru && deneme === 0); // ancak ilk denemede bulunan "bilindi" sayılır
         (yollar.get(hedef.no) || []).forEach((p) => p.classList.add(dogru ? "dogru" : "hedef"));
         let kazanc = 0;
         if (dogru) {

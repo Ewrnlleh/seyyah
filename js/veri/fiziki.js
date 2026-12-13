@@ -1,5 +1,5 @@
 /* Fiziki coğrafya: dağlar, ovalar, göller, akarsular, denizler
-   [ad, tür, noktalar, bilgi, (isteğe bağlı) yarıçap km]
+   [ad, tür, noktalar, bilgi, (isteğe bağlı) yarıçap km, (isteğe bağlı) etiketin konacağı [enlem, boylam]]
    noktalar: [[enlem, boylam], ...]: tek nokta bir zirve ya da göl merkezi,
    birden çok nokta bir akarsu (kaynaktan ağza) ya da sıradağ hattıdır.
    Yarıçap, büyük göl ve denizlerde "bu alanın içi doğru sayılır" demektir.
@@ -15,6 +15,7 @@ VERI.fizikiTurler = {
   "akarsu": { grup: "su", ikon: "🌊" },
   "şelale": { grup: "su", ikon: "💦" },
   "deniz": { grup: "kiyi", ikon: "🌊" },
+  "okyanus": { grup: "kiyi", ikon: "🌐" },
   "boğaz": { grup: "kiyi", ikon: "⚓" },
   "körfez": { grup: "kiyi", ikon: "⛵" },
   "ada": { grup: "kiyi", ikon: "🏝️" },
@@ -22,7 +23,7 @@ VERI.fizikiTurler = {
 };
 
 (function () {
-  const yap = (s) => ({ ad: s[0], tur: s[1], noktalar: s[2], bilgi: s[3], r: s[4] || 0 });
+  const yap = (s) => ({ ad: s[0], tur: s[1], noktalar: s[2], bilgi: s[3], r: s[4] || 0, etiket: s[5] || null });
 
   VERI.fizikiTurkiye = [
     // ---------- Dağlar ----------
@@ -180,6 +181,18 @@ VERI.fizikiTurler = {
     ["Victoria Şelalesi", "şelale", [[-17.92, 25.86]], "Zambiya-Zimbabve sınırında, Zambezi Nehri üzerinde."],
     ["Angel Şelalesi", "şelale", [[5.97, -62.54]], "979 m ile dünyanın en yüksek şelalesi (Venezuela)."],
     ["Iguazu Şelaleleri", "şelale", [[-25.69, -54.44]], "Arjantin-Brezilya sınırında, 275 ayrı çağlayandan oluşur."],
+
+    // ---------- Okyanuslar ----------
+    // Okyanuslar çok geniş olduğu için ortalarından geçen bir hat ve geniş bir yarıçapla tanımlanır.
+    // Büyük Okyanus 180. boylamı aştığı için boylamlar kesintisiz yazıldı (190 = -170, 245 = -115).
+    ["Büyük Okyanus (Pasifik)", "okyanus", [[40, 160], [45, 190], [20, 200], [0, 210], [10, 245], [-25, 260], [-20, 220], [-40, 200], [-20, 170], [5, 150]],
+      "Dünyanın en büyük ve en derin okyanusu; yeryüzünün üçte birini kaplar.", 1600, [-5, -130]],
+    ["Atlas Okyanusu", "okyanus", [[55, -35], [35, -45], [15, -40], [0, -25], [-20, -20], [-40, -25]],
+      "Avrupa ve Afrika'yı Amerika'dan ayırır; ikinci büyük okyanus.", 1200, [10, -35]],
+    ["Hint Okyanusu", "okyanus", [[5, 65], [-15, 75], [-30, 85], [-20, 60], [-35, 100], [-15, 95]],
+      "Afrika, Asya ve Avustralya arasındaki okyanus.", 1200, [-15, 75]],
+    ["Arktik Okyanusu (Kuzey Buz Denizi)", "okyanus", [[80, 0], [82, 90], [80, 180], [78, 270]],
+      "Kuzey Kutbu'nu çevreleyen, en küçük ve en soğuk okyanus.", 700, [84, 60]],
 
     // ---------- Denizler ve boğazlar ----------
     ["Akdeniz", "deniz", [[35.00, 18.00]], "Avrupa, Asya ve Afrika arasındaki iç deniz.", 700],

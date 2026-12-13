@@ -16,6 +16,13 @@ Sonra tarayıcıda `http://localhost:8123` adresine git.
 > Haritalar ve bayraklar internetten yüklenir (ülke sınırları jsDelivr'deki
 > `world-atlas` paketinden, bayraklar flagcdn.com'dan). Diğer oyunlar internetsiz de çalışır.
 
+### Telefona yükleme
+
+Site bir PWA'dır: telefonda tarayıcının "Ana ekrana ekle" seçeneğiyle (ya da üst çubuktaki 📲
+düğmesiyle) uygulama gibi yüklenebilir. İlk açılıştan sonra harita dahil her şey önbelleğe
+alınır, böylece internet olmadan da oynanır. Service worker yalnızca `http(s)` üzerinden
+çalışır; dosyaya çift tıklayarak açınca devre dışıdır.
+
 ## Oyunlar
 
 **Coğrafya**
@@ -27,9 +34,12 @@ Sonra tarayıcıda `http://localhost:8123` adresine git.
 | 🗺️ Haritada Bul | Adı verilen ülkeyi dünya haritasında tıkla. Yakınlaştırma ve kaydırma var. |
 | 🧩 Ülke Silüetleri | Yalnızca sınırlarının şekline bakarak ülkeyi tanı. |
 | 📍 Türkiye Haritası | İli haritada işaretle; ne kadar yakınsan o kadar puan. *Keşfet* modunda 81 ili incele. |
-| ⛰️ Doğa Haritası | Dağları, gölleri, akarsuları ve denizleri Türkiye ya da dünya haritasında bul. |
+| ⛰️ Doğa Haritası | Dağları, gölleri, akarsuları, denizleri ve okyanusları Türkiye ya da dünya haritasında bul. |
+| 🏙️ Şehir Avı | Dünyanın ünlü şehirlerini (başkent olmayanları) haritada bul. Kıta seçilebilir. |
 | 🚗 81 İl: Plaka ve Bölge | Plakadan ili, ilden plakayı ya da ilin bölgesini bul. |
 | 🧺 Nerede Ne Meşhur? | Lezzetleri, doğa harikalarını ve tarihî yerleri illeriyle eşleştir. |
+| 📊 Büyükten Küçüğe | Ülkeleri nüfusa ya da yüzölçümüne göre sırala. |
+| 🌐 Örgütler ve Üyeleri | NATO, AB, G20, Türk Devletleri Teşkilatı, BM Güvenlik Konseyi, Arap Birliği: kim üye? |
 
 **Tarih**
 
@@ -37,11 +47,28 @@ Sonra tarayıcıda `http://localhost:8123` adresine git.
 | --- | --- |
 | ⏳ Zaman Çizelgesi | 5 olayı en eskiden en yeniye sırala. |
 | 📅 Hangi Yıl? | Çağ ipucuyla olayın yılını tahmin et. |
+| 👑 Padişahlar ve Devletler | Osmanlı padişahlarını ve Türk devletlerini doğru sıraya diz. |
 | 👤 Kim Kimdir? | İpuçlarından tarihteki ünlü kişiyi bul. |
 | 🤝 Antlaşmalar ve Savaşlar | Savaşı, antlaşmayı ve karşı tarafı eşleştir. |
 
 Her cevaptan sonra kısa bir bilgi notu çıkar. Oyun sonunda yanlışların bir
 "Bunları tekrar et" listesinde toplanır.
+
+**📅 Günün Soruları:** Her gün herkese aynı 5 soru (başkent, plaka, kişi, antlaşma, meşhur).
+Her gün çözdükçe seri büyür; ilk çözüş 1,5 kat XP getirir.
+
+## Akıllı tekrar
+
+Her soru için Leitner kutusuna benzer bir kayıt tutulur (`ogren:<oyun>`): yanlış bilinen soru
+ilk kutuya döner ve sonraki oyunlarda çok daha sık çıkar, art arda doğru bilinenler giderek
+seyrekleşir. Üç kez üst üste doğru bilinen soru "öğrenildi" sayılır; ana sayfada toplamı görünür.
+Yeni oyunlarda soruları `Z.sec` yerine `Z.akilliSec(oyunId, havuz, n, anahtarFn)` ile seç ve
+soruya `anahtar` alanı ekle.
+
+## Rozetler
+
+İlk oyun, kusursuz oyun, 25 oyun, bütün oyunları deneme, günlük seri, 100 öğrenilmiş soru ve
+seviye gibi hedefler için 12 rozet var (`js/rozetler.js`). Ana sayfanın altında listelenir.
 
 ## Puan, XP ve seviyeler
 
@@ -59,6 +86,9 @@ Bütün içerik `js/veri/` klasöründe, düz listeler hâlinde durur:
 - **İller:** `js/veri/iller.js` (plaka, ad, bölge, enlem, boylam, bilgi notu)
 - **Tarihî kişiler:** `js/veri/kisiler.js` (ad, yıl, T/D, en zordan en kolaya üç ipucu, kısa bilgi). İpuçlarında kişinin adı geçmemeli.
 - **Antlaşmalar ve savaşlar:** `js/veri/antlasmalar.js` (ad, yıl, A/S, karşı taraf, açıklama, savaşlarda sonunda imzalanan antlaşma).
+- **Şehirler:** `js/veri/sehirler.js` (ad, ülke, kıta, enlem, boylam, kısa bilgi). Başkentleri eklemeyin; onlar Başkent Avı'nda.
+- **Sıralamalar:** `js/veri/siralamalar.js` (padişahlar tahta çıkış sırasıyla, Türk devletleri kuruluş yılıyla, ülkelerin yaklaşık nüfus ve yüzölçümü).
+- **Örgütler:** `js/veri/orgutler.js` (ad, kuruluş yılı, açıklama, üyeler; `haric` listesindeki ülkeler, örneğin gözlemciler, "üye değil" şıkkı yapılmaz).
 - **Tarih olayları:** `js/veri/olaylar.js`, şu biçimde:
 
   ```js
@@ -76,6 +106,8 @@ Bütün içerik `js/veri/` klasöründe, düz listeler hâlinde durur:
 2. Dosyayı `index.html` içinde diğer oyunların yanına `<script>` olarak ekle.
 3. Çoktan seçmeli bir oyunsa hazır motoru kullan: `Z.coktanSecmeli(sahne, tanim, { sorular, sure, tekrar })`.
    Örnek olarak `js/oyunlar/baskentler.js` dosyasına bakabilirsin.
+4. Sıralama oyunları için `Z.siralama` (`js/siralama-motoru.js`), haritada yer bulma oyunları için
+   `Z.noktaOyunu` (`js/nokta-motoru.js`) hazır.
 
 ## Klasör yapısı
 
@@ -83,12 +115,19 @@ Bütün içerik `js/veri/` klasöründe, düz listeler hâlinde durur:
 index.html             Sayfa iskeleti
 css/style.css          Genel görünüm, ana sayfa, sonuç ekranı
 css/oyunlar.css        Oyun ekranları
-js/veri/               Ülkeler, iller, tarih olayları
+js/veri/               Oyunların bütün içeriği
 js/cekirdek.js         Yardımcılar, kayıt, XP/seviye, ses, kurulum ve sonuç ekranları
+js/ogrenme.js          Akıllı tekrar (hangi soru ne sıklıkla gelsin)
+js/rozetler.js         Rozetler ve oyun istatistikleri
 js/test-motoru.js      Çoktan seçmeli soru motoru
 js/harita.js           Harita verisi, projeksiyon, yakınlaştırma
+js/nokta-motoru.js     "Haritada yerini bul" oyunları için motor
+js/siralama-motoru.js  Sıralama oyunları için motor
 js/oyunlar/            Her oyun ayrı bir dosya
-js/uygulama.js         Ana sayfa ve sayfa geçişleri
+js/uygulama.js         Ana sayfa, sayfa geçişleri, PWA kurulumu
+manifest.webmanifest   Uygulama adı ve ikonları (telefona yükleme)
+sw.js                  Çevrimdışı çalışma için service worker
+ikonlar/               Uygulama ikonları
 ```
 
 ## Kaynaklar

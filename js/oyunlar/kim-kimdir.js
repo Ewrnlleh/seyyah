@@ -45,7 +45,7 @@
   function oyna(sahne, secim) {
     const havuz = VERI.kisiler.filter((k) => secim.kategori === "karisik" || k.kategori === secim.kategori);
     const adet = secim.zorluk === "zor" ? 2 : 3;
-    const sorular = Z.sec(havuz, Math.min(10, havuz.length)).map((k) => {
+    const sorular = Z.akilliSec(tanim.id, havuz, Math.min(10, havuz.length), (k) => k.ad).map((k) => {
       // Çeldiriciler aynı konudan ve dönem olarak en yakın kişilerden: tahmin kolay olmasın
       const yakinlar = VERI.kisiler
         .filter((x) => x !== k && x.kategori === k.kategori)
@@ -57,6 +57,7 @@
         dugum: ipuclari(k, adet),
         secenekler: Z.secenekler(k.ad, yakinlar),
         cevap: k.ad,
+        anahtar: k.ad,
         bilgi: k.ipuclari.slice(adet).concat(k.bilgi).join(" "),
         hataSoru: "👤 " + k.ipuclari[k.ipuclari.length - 1]
       };

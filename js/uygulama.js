@@ -23,13 +23,45 @@
             Z.el("span", {}, `🌍 ${VERI.ulkeler.length} ülke`),
             Z.el("span", {}, `📍 ${VERI.iller.length} il`),
             Z.el("span", {}, `⏳ ${VERI.olaylar.length} tarihî olay`),
-            Z.el("span", { title: s.aciklama }, `🏅 Seviye ${s.n}: ${s.unvan}`))),
+            Z.el("span", { title: s.aciklama }, `🏅 Seviye ${s.n}: ${s.unvan}`),
+            Z.el("span", { title: "Art arda 3 kez doğru bildiğin sorular" }, `🧠 ${Z.ogrenme.ogrenilenToplam()} soru öğrenildi`))),
         bilgiKarti()),
+      gunlukKarti(),
       Z.el("h2", { class: "bolum-baslik" }, "🗺️ Coğrafya", Z.el("small", {}, "Ülkeler, başkentler, haritalar")),
       Z.el("div", { class: "oyun-izgara" }, cog.map(oyunKarti)),
       Z.el("h2", { class: "bolum-baslik" }, "📜 Tarih", Z.el("small", {}, "Olaylar, yıllar, çağlar")),
-      Z.el("div", { class: "oyun-izgara" }, tar.map(oyunKarti))
+      Z.el("div", { class: "oyun-izgara" }, tar.map(oyunKarti)),
+      rozetBolumu()
     );
+  }
+
+  /* Günün soruları kartı */
+  function gunlukKarti() {
+    const g = Z.gunluk();
+    return Z.el("a", { class: "gunluk-karti" + (g.cozuldu ? " cozuldu" : ""), href: "#/oyun/gunluk" },
+      Z.el("span", { class: "ikon" }, "📅"),
+      Z.el("div", { class: "metin" },
+        Z.el("strong", {}, "Günün Soruları"),
+        Z.el("span", {}, g.cozuldu
+          ? `Bugün çözdün ✓ (${g.puan} puan). Yarın yeni sorular gelecek.`
+          : "Bugünün 5 sorusu seni bekliyor. Her gün çöz, serini büyüt!")),
+      Z.el("div", { class: "seri" }, Z.el("b", {}, "🔥 " + g.seri), Z.el("small", {}, "gün seri")),
+      Z.el("span", { class: "btn tar" }, g.cozuldu ? "Tekrar bak" : "Çöz →"));
+  }
+
+  /* Rozetler */
+  function rozetBolumu() {
+    const liste = Z.rozetler.liste();
+    const kazanilan = liste.filter((r) => r.kazanildi).length;
+    return Z.el("section", {},
+      Z.el("h2", { class: "bolum-baslik" }, "🏅 Rozetler", Z.el("small", {}, `${kazanilan}/${liste.length} kazanıldı`)),
+      Z.el("div", { class: "rozet-izgara" }, liste.map((r) => Z.el("div", {
+        class: "rozet" + (r.kazanildi ? " kazanildi" : ""),
+        title: r.kazanildi ? r.kazanildi + " tarihinde kazanıldı" : "Henüz kazanılmadı"
+      },
+        Z.el("span", { class: "ikon" }, r.kazanildi ? r.ikon : "🔒"),
+        Z.el("strong", {}, r.ad),
+        Z.el("small", {}, r.aciklama)))));
   }
 
   function oyunKarti(o) {
@@ -83,6 +115,26 @@
     Z.ses.tik();
   });
   sesCiz();
+
+  /* Uygulama olarak yükleme ve çevrimdışı çalışma (yalnızca http/https üzerinden) */
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => { /* desteklenmiyor */ });
+  }
+  const yukleBtn = document.getElementById("yukle-btn");
+  let yuklemeIstegi = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    yuklemeIstegi = e;
+    yukleBtn.hidden = false;
+  });
+  yukleBtn.addEventListener("click", async () => {
+    if (!yuklemeIstegi) return;
+    yuklemeIstegi.prompt();
+    await yuklemeIstegi.userChoice;
+    yuklemeIstegi = null;
+    yukleBtn.hidden = true;
+  });
+  window.addEventListener("appinstalled", () => Z.toast("📲 Zaman & Mekân yüklendi! Artık internetsiz de açabilirsin."));
 
   window.addEventListener("hashchange", Z.rotaCiz);
   Z.oyuncuCiz();

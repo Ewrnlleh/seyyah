@@ -75,8 +75,8 @@
 
   function oyna(sahne, secim) {
     const havuz = VERI.meshurlar.filter((m) => secim.kategori === "tumu" || m.kategori === secim.kategori);
-    const sorular = Z.sec(havuz, Math.min(10, havuz.length)).map((m) =>
-      soruUret(m, secim.yon === "karisik" ? Z.rastgele(["il", "sey"]) : secim.yon));
+    const sorular = Z.akilliSec(tanim.id, havuz, Math.min(10, havuz.length), (m) => m.ad).map((m) =>
+      Object.assign(soruUret(m, secim.yon === "karisik" ? Z.rastgele(["il", "sey"]) : secim.yon), { anahtar: m.ad }));
 
     Z.coktanSecmeli(sahne, tanim, {
       sorular,

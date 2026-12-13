@@ -353,3 +353,36 @@ h1, h2, h3, h4 { line-height: 1.25; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ---------- Günün soruları ---------- */
+.gunluk-karti {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  margin: 18px 0 6px; padding: 16px 20px; border-radius: var(--radius);
+  background: linear-gradient(120deg, var(--tar-acik), #fff7e6); border: 2px solid var(--tar);
+  color: var(--metin); text-decoration: none; box-shadow: var(--golge);
+  transition: transform .15s;
+}
+.gunluk-karti:hover { transform: translateY(-2px); }
+.gunluk-karti.cozuldu { border-color: var(--dogru); background: linear-gradient(120deg, var(--dogru-acik), #f4fbf6); }
+.gunluk-karti .ikon { font-size: 2.2rem; }
+.gunluk-karti .metin { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 2px; }
+.gunluk-karti .metin strong { font-size: 1.15rem; }
+.gunluk-karti .metin span { color: var(--soluk); }
+.gunluk-karti .seri { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.gunluk-karti .seri b { font-size: 1.3rem; }
+.gunluk-karti .seri small { color: var(--soluk); }
+
+/* ---------- Rozetler ---------- */
+.rozet-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-bottom: 30px; }
+.rozet {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+  padding: 14px 10px; border-radius: 14px; background: var(--kart); border: 1px dashed var(--cizgi);
+  opacity: .55; filter: grayscale(1);
+}
+.rozet.kazanildi { opacity: 1; filter: none; border: 2px solid var(--altin); box-shadow: var(--golge); }
+.rozet .ikon { font-size: 2rem; }
+.rozet small { color: var(--soluk); font-size: .8rem; line-height: 1.3; }
+
+/* Kurulum ekranında akıllı tekrar notu */
+.tekrar-notu { margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: var(--zemin); color: var(--soluk); font-size: .92rem; }
+.ikon-btn[hidden] { display: none; }

@@ -3,7 +3,8 @@
    Başkentler, bayraklar ve plaka oyunları bunu kullanır.
 
    Z.coktanSecmeli(sahne, tanim, {
-     sorular: [{ ust, metin | dugum, secenekler, cevap, bilgi, hataSoru }],
+     sorular: [{ ust, metin | dugum, secenekler, cevap, bilgi, hataSoru, anahtar }],
+     (anahtar verilirse cevap akıllı tekrar için kaydedilir)
      sure: soru başına saniye (0 = süresiz),
      tekrar: aynı ayarlarla yeniden başlatan fonksiyon
    })
@@ -69,6 +70,7 @@
       clearInterval(zamanId);
       const s = sorular[i];
       const dogru = secilen === s.cevap;
+      if (s.anahtar != null) Z.ogrenme.kaydet(tanim.id, s.anahtar, dogru);
 
       secenekKutu.querySelectorAll(".secenek").forEach((b) => {
         b.disabled = true;
@@ -118,14 +120,16 @@
     }
 
     function bitir() {
-      Z.sonuc(sahne, tanim, {
+      const s = {
         puan,
         dogru: dogruSayisi,
         toplam: sorular.length,
         hatalar,
         ek: [["en uzun seri", "🔥 " + enIyiSeri]],
         tekrar: ayar.tekrar
-      });
+      };
+      if (ayar.bitince) Object.assign(s, ayar.bitince(s) || {}); // ör. günün sorusu serisi
+      Z.sonuc(sahne, tanim, s);
     }
 
     /* 1-4 tuşlarıyla cevap ver (Enter, odaktaki "Devam" düğmesine basar) */

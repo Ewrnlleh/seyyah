@@ -35,7 +35,7 @@
 
   function oyna(sahne, secim) {
     const havuz = VERI.ulkeler.filter((u) => VERI.kitaUyar(u, secim.kita));
-    const sorular = Z.sec(havuz, Math.min(10, havuz.length)).map((u) => {
+    const sorular = Z.akilliSec(tanim.id, havuz, Math.min(10, havuz.length), (u) => u.ad).map((u) => {
       const yon = secim.yon === "karisik" ? Z.rastgele(["ulke", "baskent"]) : secim.yon;
       // Çeldiriciler aynı kıtadan seçilir; böylece soru daha öğretici olur
       const ayniKita = VERI.ulkeler.filter((x) => x.kita === u.kita && x !== u);
@@ -47,6 +47,7 @@
           metin: u.ad,
           secenekler: Z.secenekler(u.baskent, kaynak.map((x) => x.baskent)),
           cevap: u.baskent,
+          anahtar: u.ad,
           bilgi: u.not,
           hataSoru: "🏛️ " + u.ad
         };
@@ -56,6 +57,7 @@
         metin: u.baskent,
         secenekler: Z.secenekler(u.ad, kaynak.map((x) => x.ad)),
         cevap: u.ad,
+        anahtar: u.ad,
         bilgi: u.not,
         hataSoru: "🏙️ " + u.baskent
       };

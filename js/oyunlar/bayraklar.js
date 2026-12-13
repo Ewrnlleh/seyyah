@@ -38,7 +38,7 @@
 
   function oyna(sahne, secim) {
     const havuz = VERI.ulkeler.filter((u) => VERI.kitaUyar(u, secim.kita));
-    const sorular = Z.sec(havuz, Math.min(10, havuz.length)).map((u) => {
+    const sorular = Z.akilliSec(tanim.id, havuz, Math.min(10, havuz.length), (u) => u.ad).map((u) => {
       const ayniKita = VERI.ulkeler.filter((x) => x.kita === u.kita && x !== u);
       const kaynak = ayniKita.length >= 3 ? ayniKita : VERI.ulkeler.filter((x) => x !== u);
       return {
@@ -46,6 +46,7 @@
         dugum: bayrakResmi(u, "soru-bayrak"),
         secenekler: Z.secenekler(u.ad, kaynak.map((x) => x.ad)),
         cevap: u.ad,
+        anahtar: u.ad,
         bilgi: (u.not ? u.not + " " : "") + "Başkenti: " + u.baskent + ".",
         hataSoru: Z.el("img", {
           src: bayrakAdresi(u.kod),

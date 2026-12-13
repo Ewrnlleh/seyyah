@@ -93,7 +93,8 @@
 
   function oyna(sahne, secim) {
     const havuz = VERI.antlasmalar.filter((x) => secim.konu === "karisik" || x.tur === secim.konu);
-    const sorular = Z.sec(havuz, Math.min(10, havuz.length)).map(soruUret);
+    const sorular = Z.akilliSec(tanim.id, havuz, Math.min(10, havuz.length), (x) => x.ad)
+      .map((x) => Object.assign(soruUret(x), { anahtar: x.ad }));
     Z.coktanSecmeli(sahne, tanim, {
       sorular,
       sure: Number(secim.sure),
