@@ -27,6 +27,7 @@ Sonra tarayıcıda `http://localhost:8123` adresine git.
 | 🗺️ Haritada Bul | Adı verilen ülkeyi dünya haritasında tıkla. Yakınlaştırma ve kaydırma var. |
 | 📍 Türkiye Haritası | İli haritada işaretle; ne kadar yakınsan o kadar puan. *Keşfet* modunda 81 ili incele. |
 | 🚗 81 İl: Plaka ve Bölge | Plakadan ili, ilden plakayı ya da ilin bölgesini bul. |
+| 🧺 Nerede Ne Meşhur? | Lezzetleri, doğa harikalarını ve tarihî yerleri illeriyle eşleştir. |
 
 **Tarih**
 
@@ -49,6 +50,7 @@ Rekorlar ve XP tarayıcıda (`localStorage`) saklanır; sunucu ya da hesap gerek
 Bütün içerik `js/veri/` klasöründe, düz listeler hâlinde durur:
 
 - **Ülkeler:** `js/veri/ulkeler.js` (ad, başkent, kıta, bayrak kodu, harita kodu, bilgi notu)
+- **Meşhur şeyler:** `js/veri/meshurlar.js` (il, meşhur şey, kategori L/D/T, kısa bilgi, isteğe bağlı diğer iller). Adında il adı geçen şeyleri eklemeyin; cevabı ele verir.
 - **İller:** `js/veri/iller.js` (plaka, ad, bölge, enlem, boylam, bilgi notu)
 - **Tarih olayları:** `js/veri/olaylar.js`, şu biçimde:
 
