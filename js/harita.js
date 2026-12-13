@@ -94,12 +94,27 @@
   /* Natural Earth projeksiyonu (dünya haritası için) */
   H.dunyaProj = function (olcek = 160) {
     const R = Math.PI / 180;
-    return ([boylam, enlem]) => {
-      const l = boylam * R, p = enlem * R, p2 = p * p, p4 = p2 * p2;
-      const x = l * (0.8707 - 0.131979 * p2 + p4 * (-0.013791 + p4 * (0.003971 * p2 - 0.001529 * p4)));
-      const y = p * (1.007226 + p2 * (0.015085 + p4 * (-0.044475 + 0.028874 * p2 - 0.005916 * p4)));
-      return [x * olcek, -y * olcek];
+    const xKat = (p2, p4) => 0.8707 - 0.131979 * p2 + p4 * (-0.013791 + p4 * (0.003971 * p2 - 0.001529 * p4));
+    const yHesap = (p) => {
+      const p2 = p * p, p4 = p2 * p2;
+      return p * (1.007226 + p2 * (0.015085 + p4 * (-0.044475 + 0.028874 * p2 - 0.005916 * p4)));
     };
+    const proj = ([boylam, enlem]) => {
+      const l = boylam * R, p = enlem * R, p2 = p * p, p4 = p2 * p2;
+      return [l * xKat(p2, p4) * olcek, -yHesap(p) * olcek];
+    };
+    // Tersi: y enleme göre tekdüze arttığı için enlem ikiye bölmeyle bulunur
+    proj.ters = ([x, y]) => {
+      const hedef = -y / olcek;
+      let a = -Math.PI / 2, b = Math.PI / 2;
+      for (let i = 0; i < 50; i++) {
+        const m = (a + b) / 2;
+        if (yHesap(m) < hedef) a = m; else b = m;
+      }
+      const p = (a + b) / 2, p2 = p * p;
+      return [x / olcek / xKat(p2, p2 * p2) / R, p / R];
+    };
+    return proj;
   };
 
   /* Eşdikdörtgen projeksiyon (Türkiye gibi dar bölgeler için); tersi de var */

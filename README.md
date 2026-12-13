@@ -25,7 +25,9 @@ Sonra tarayıcıda `http://localhost:8123` adresine git.
 | 🏛️ Başkent Avı | Ülkenin başkentini ya da başkentin ülkesini bul. Kıta ve süre seçilebilir. |
 | 🚩 Bayrak Bilmece | Bayraktan ülkeyi tanı. |
 | 🗺️ Haritada Bul | Adı verilen ülkeyi dünya haritasında tıkla. Yakınlaştırma ve kaydırma var. |
+| 🧩 Ülke Silüetleri | Yalnızca sınırlarının şekline bakarak ülkeyi tanı. |
 | 📍 Türkiye Haritası | İli haritada işaretle; ne kadar yakınsan o kadar puan. *Keşfet* modunda 81 ili incele. |
+| ⛰️ Doğa Haritası | Dağları, gölleri, akarsuları ve denizleri Türkiye ya da dünya haritasında bul. |
 | 🚗 81 İl: Plaka ve Bölge | Plakadan ili, ilden plakayı ya da ilin bölgesini bul. |
 | 🧺 Nerede Ne Meşhur? | Lezzetleri, doğa harikalarını ve tarihî yerleri illeriyle eşleştir. |
 
@@ -51,6 +53,7 @@ Bütün içerik `js/veri/` klasöründe, düz listeler hâlinde durur:
 
 - **Ülkeler:** `js/veri/ulkeler.js` (ad, başkent, kıta, bayrak kodu, harita kodu, bilgi notu)
 - **Meşhur şeyler:** `js/veri/meshurlar.js` (il, meşhur şey, kategori L/D/T, kısa bilgi, isteğe bağlı diğer iller). Adında il adı geçen şeyleri eklemeyin; cevabı ele verir.
+- **Fiziki coğrafya:** `js/veri/fiziki.js` (ad, tür, `[[enlem, boylam], ...]` noktaları, kısa bilgi, isteğe bağlı yarıçap km). Akarsu ve sıradağlar için noktaları kaynaktan ağza sırayla yazın; büyük göl ve denizlere yarıçap verin.
 - **İller:** `js/veri/iller.js` (plaka, ad, bölge, enlem, boylam, bilgi notu)
 - **Tarih olayları:** `js/veri/olaylar.js`, şu biçimde:
 

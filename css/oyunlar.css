@@ -474,3 +474,18 @@
 @media (max-width: 520px) {
   .secenekler { grid-template-columns: 1fr; }
 }
+
+/* ---------- Ülke silüetleri ---------- */
+.siluet-kap { display: flex; justify-content: center; padding: 6px 0 2px; }
+.siluet { width: min(300px, 80%); height: 200px; }
+.siluet path { fill: var(--cog); stroke: var(--lacivert); stroke-width: 1px; vector-effect: non-scaling-stroke; fill-rule: evenodd; }
+.siluet-mini svg { width: 46px; height: 32px; vertical-align: middle; }
+.siluet-mini path { fill: var(--cog); fill-rule: evenodd; }
+
+/* ---------- Doğa haritası (fiziki coğrafya) ---------- */
+.fiz-cizgi { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-width: 5px; opacity: .9; }
+.fiz-cizgi.su { stroke: #1d4ed8; }
+.fiz-cizgi.yer { stroke: #92400e; stroke-dasharray: 2 7; stroke-width: 7px; }
+.fiz-alan { fill: rgba(29, 78, 216, .18); stroke: #1d4ed8; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.fiz-alan.yer { fill: rgba(146, 64, 14, .18); stroke: #92400e; }
+.fiz-oynanabilir { cursor: crosshair; }
