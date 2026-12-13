@@ -1,4 +1,4 @@
-# 🧭 Zaman & Mekân: Oynayarak Tarih ve Coğrafya
+# 🧭 Seyyah: Oynayarak Tarih ve Coğrafya
 
 Tarih ve coğrafyayı kısa oyunlarla öğreten bir web sitesi. Kurulum ya da derleme
 gerektirmez; düz HTML, CSS ve JavaScript ile yazıldı.
@@ -135,3 +135,4 @@ ikonlar/               Uygulama ikonları
 - Ülke sınırları: [Natural Earth](https://www.naturalearthdata.com/) (kamu malı),
   [world-atlas](https://github.com/topojson/world-atlas) paketi aracılığıyla
 - Bayrak resimleri: [flagcdn.com](https://flagcdn.com)
+- Yazı tipleri: Fraunces, Manrope ve JetBrains Mono ([Google Fonts](https://fonts.google.com), SIL Open Font License)

@@ -7,7 +7,7 @@
   const sahne = document.getElementById("sahne");
 
   function anaSayfa() {
-    document.title = "Zaman & Mekân — Oynayarak Tarih ve Coğrafya";
+    document.title = "Seyyah — Oynayarak Tarih ve Coğrafya";
     const s = Z.seviye(Z.xp());
     const cog = Z.oyunlar.filter((o) => o.kategori === "cog");
     const tar = Z.oyunlar.filter((o) => o.kategori === "tar");
@@ -15,7 +15,7 @@
     sahne.replaceChildren(
       Z.el("section", { class: "karsilama" },
         Z.el("div", { class: "karsilama-metin" },
-          Z.el("h1", {}, "Oynayarak öğren: tarih ve coğrafya"),
+          Z.el("h1", {}, Z.el("i", {}, "Oynayarak öğren:"), " tarih ve coğrafya"),
           Z.el("p", {},
             "Başkentleri, bayrakları, haritaları ve tarihin dönüm noktalarını kısa oyunlarla keşfet. " +
             "Her doğru cevap XP kazandırır; seviye atladıkça yeni unvanlar açılır."),
@@ -98,7 +98,7 @@
     const m = location.hash.match(/^#\/oyun\/([\w-]+)/);
     const oyun = m && Z.oyunBul(m[1]);
     if (oyun) {
-      document.title = oyun.ad + " — Zaman & Mekân";
+      document.title = oyun.ad + " — Seyyah";
       oyun.baslat(sahne);
     } else {
       anaSayfa();
@@ -134,7 +134,7 @@
     yuklemeIstegi = null;
     yukleBtn.hidden = true;
   });
-  window.addEventListener("appinstalled", () => Z.toast("📲 Zaman & Mekân yüklendi! Artık internetsiz de açabilirsin."));
+  window.addEventListener("appinstalled", () => Z.toast("📲 Seyyah yüklendi! Artık internetsiz de açabilirsin."));
 
   window.addEventListener("hashchange", Z.rotaCiz);
   Z.oyuncuCiz();

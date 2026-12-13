@@ -182,7 +182,7 @@
           halka(hedef.no);
           hatalar.push({ soru: "🗺️ " + hedef.ad, cevap: hedef.kita + " · başkenti " + hedef.baskent, not: hedef.not });
         }
-        etiket(hedef.no, hedef.ad, "#14532d");
+        etiket(hedef.no, hedef.ad, "#1f4d29");
         ust.ayarla({ puan });
         ust.seri(seri);
         sonucYazi.replaceChildren(
@@ -204,7 +204,7 @@
         deneme++;
         (yollar.get(id) || [p]).forEach((x) => x.classList.add("yanlis"));
         const ad = adBul(id, p.ingAd);
-        etiket(id, ad, "#991b1b", p);
+        etiket(id, ad, "#8e2a15", p);
         Z.ses.yanlis();
         if (deneme >= 2) {
           coz(false);

@@ -5,8 +5,9 @@
   const H = Z.harita;
   const GORUNUM = [25.3, 35.5, 45.2, 42.5]; // batı, güney, doğu, kuzey
   const BOLGE_RENK = {
-    "Marmara": "#2563eb", "Ege": "#0891b2", "Akdeniz": "#dc2626", "İç Anadolu": "#ca8a04",
-    "Karadeniz": "#16a34a", "Doğu Anadolu": "#7c3aed", "Güneydoğu Anadolu": "#ea580c"
+    // Eski elle boyanmış haritaların suluboya tonları
+    "Marmara": "#3a6b9a", "Ege": "#2a8a86", "Akdeniz": "#b8452b", "İç Anadolu": "#c4922b",
+    "Karadeniz": "#4f7f3a", "Doğu Anadolu": "#6d4f8c", "Güneydoğu Anadolu": "#c4682b"
   };
   const iki = (n) => String(n).padStart(2, "0");
 

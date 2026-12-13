@@ -3,7 +3,7 @@
    - Harita verisi ve bayraklar: önce önbellekten (değişmezler), yoksa ağdan alınıp saklanır.
    Kurulumda index.html okunur ve içindeki bütün CSS/JS dosyaları önbelleğe alınır;
    böylece yeni bir dosya eklendiğinde bu listeyi güncellemek gerekmez. */
-const ONBELLEK = "zm-v1";
+const ONBELLEK = "zm-v2";
 const HARITA = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json";
 
 self.addEventListener("install", (e) => {
@@ -48,8 +48,8 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  if (url.hostname === "cdn.jsdelivr.net" || url.hostname === "flagcdn.com") {
-    // Önbellek öncelikli: harita ve bayraklar değişmez
+  if (["cdn.jsdelivr.net", "flagcdn.com", "fonts.googleapis.com", "fonts.gstatic.com"].includes(url.hostname)) {
+    // Önbellek öncelikli: harita, bayraklar ve yazı tipleri değişmez
     e.respondWith((async () => {
       const c = await caches.open(ONBELLEK);
       const kayitli = await c.match(istek);

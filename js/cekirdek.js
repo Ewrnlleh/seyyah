@@ -192,7 +192,7 @@
   };
 
   Z.konfeti = function (adet = 90) {
-    const renkler = ["#fbbf24", "#f97316", "#0f766e", "#b45309", "#2563eb", "#16a34a", "#e11d48"];
+    const renkler = ["#b8381f", "#1d6b63", "#1b3550", "#c4922b", "#1f1a14", "#e08a70", "#ecd394"];
     for (let i = 0; i < adet; i++) {
       const p = Z.el("div", {
         class: "konfeti",
