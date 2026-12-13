@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zaman &amp; Mekân — Oynayarak Tarih ve Coğrafya</title>
+  <meta name="description" content="Tarih ve coğrafyayı oyun oynayarak öğren: başkentler, bayraklar, haritalar, plaka kodları, zaman çizelgesi ve daha fazlası.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/oyunlar.css">
+</head>
+<body>
+  <header class="ust">
+    <a href="#/" class="logo" aria-label="Ana sayfa">
+      <span class="logo-ikon">🧭</span>
+      <span class="logo-yazi">Zaman <em>&amp;</em> Mekân</span>
+    </a>
+    <div class="oyuncu" id="oyuncu"></div>
+    <button class="ikon-btn" id="ses-btn" type="button" title="Sesi aç / kapat" aria-label="Sesi aç / kapat">🔊</button>
+  </header>
+
+  <main id="sahne" class="sahne"></main>
+
+  <footer class="alt">
+    Oynayarak öğren · İlerlemen yalnızca bu tarayıcıda saklanır.
+  </footer>
+
+  <!-- Veriler -->
+  <script src="js/veri/ulkeler.js"></script>
+  <script src="js/veri/iller.js"></script>
+  <script src="js/veri/olaylar.js"></script>
+
+  <!-- Çekirdek -->
+  <script src="js/cekirdek.js"></script>
+  <script src="js/test-motoru.js"></script>
+  <script src="js/harita.js"></script>
+
+  <!-- Oyunlar -->
+  <script src="js/oyunlar/baskentler.js"></script>
+  <script src="js/oyunlar/bayraklar.js"></script>
+  <script src="js/oyunlar/dunya-haritasi.js"></script>
+  <script src="js/oyunlar/turkiye-haritasi.js"></script>
+  <script src="js/oyunlar/plakalar.js"></script>
+  <script src="js/oyunlar/zaman-cizelgesi.js"></script>
+  <script src="js/oyunlar/hangi-yil.js"></script>
+
+  <!-- Uygulama (en son yüklenir) -->
+  <script src="js/uygulama.js"></script>
+</body>
+</html>
