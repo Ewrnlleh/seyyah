@@ -37,6 +37,8 @@ Sonra tarayıcıda `http://localhost:8123` adresine git.
 | --- | --- |
 | ⏳ Zaman Çizelgesi | 5 olayı en eskiden en yeniye sırala. |
 | 📅 Hangi Yıl? | Çağ ipucuyla olayın yılını tahmin et. |
+| 👤 Kim Kimdir? | İpuçlarından tarihteki ünlü kişiyi bul. |
+| 🤝 Antlaşmalar ve Savaşlar | Savaşı, antlaşmayı ve karşı tarafı eşleştir. |
 
 Her cevaptan sonra kısa bir bilgi notu çıkar. Oyun sonunda yanlışların bir
 "Bunları tekrar et" listesinde toplanır.
@@ -55,6 +57,8 @@ Bütün içerik `js/veri/` klasöründe, düz listeler hâlinde durur:
 - **Meşhur şeyler:** `js/veri/meshurlar.js` (il, meşhur şey, kategori L/D/T, kısa bilgi, isteğe bağlı diğer iller). Adında il adı geçen şeyleri eklemeyin; cevabı ele verir.
 - **Fiziki coğrafya:** `js/veri/fiziki.js` (ad, tür, `[[enlem, boylam], ...]` noktaları, kısa bilgi, isteğe bağlı yarıçap km). Akarsu ve sıradağlar için noktaları kaynaktan ağza sırayla yazın; büyük göl ve denizlere yarıçap verin.
 - **İller:** `js/veri/iller.js` (plaka, ad, bölge, enlem, boylam, bilgi notu)
+- **Tarihî kişiler:** `js/veri/kisiler.js` (ad, yıl, T/D, en zordan en kolaya üç ipucu, kısa bilgi). İpuçlarında kişinin adı geçmemeli.
+- **Antlaşmalar ve savaşlar:** `js/veri/antlasmalar.js` (ad, yıl, A/S, karşı taraf, açıklama, savaşlarda sonunda imzalanan antlaşma).
 - **Tarih olayları:** `js/veri/olaylar.js`, şu biçimde:
 
   ```js

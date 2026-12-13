@@ -489,3 +489,8 @@
 .fiz-alan { fill: rgba(29, 78, 216, .18); stroke: #1d4ed8; stroke-width: 2px; vector-effect: non-scaling-stroke; }
 .fiz-alan.yer { fill: rgba(146, 64, 14, .18); stroke: #92400e; }
 .fiz-oynanabilir { cursor: crosshair; }
+
+/* ---------- Kim Kimdir? ipuçları ---------- */
+.ipucu-liste { text-align: left; margin: 8px auto 4px; padding-left: 1.6em; max-width: 560px; font-size: 1.05rem; line-height: 1.5; }
+.ipucu-liste li { margin: 6px 0; }
+.ipucu-liste li::marker { color: var(--tar); font-weight: 800; }
