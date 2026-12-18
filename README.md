@@ -23,6 +23,13 @@ düğmesiyle) uygulama gibi yüklenebilir. İlk açılıştan sonra harita dahil
 alınır, böylece internet olmadan da oynanır. Service worker yalnızca `http(s)` üzerinden
 çalışır; dosyaya çift tıklayarak açınca devre dışıdır.
 
+## Keşif Adaları
+
+Ana sayfada Başkent Feneri, Zaman Tapınağı veya Anadolu İskelesi’ni seçerek üç soruluk
+süresiz bir tur oynayabilirsin. Her doğru cevap bir yıldız getirir. Adalarda en iyi turun
+saklanır. Yıldız sayacına dokunarak ada sonuçlarını ve Ada Kâşifi rozetini görebilirsin.
+Klasik oyunlar üst menüdeki Oyunlar bölümünde.
+
 ## Oyunlar
 
 **Coğrafya**
@@ -81,14 +88,14 @@ ayarı izlenir. Renkler `css/style.css` içindeki değişkenlerden gelir; gece t
 
 Her soru için Leitner kutusuna benzer bir kayıt tutulur (`ogren:<oyun>`): yanlış bilinen soru
 ilk kutuya döner ve sonraki oyunlarda çok daha sık çıkar, art arda doğru bilinenler giderek
-seyrekleşir. Üç kez üst üste doğru bilinen soru "öğrenildi" sayılır; ana sayfada toplamı görünür.
+seyrekleşir. Üç kez üst üste doğru bilinen soru "öğrenildi" sayılır; Defter’de toplamı görünür.
 Yeni oyunlarda soruları `Z.sec` yerine `Z.akilliSec(oyunId, havuz, n, anahtarFn)` ile seç ve
 soruya `anahtar` alanı ekle.
 
 ## Rozetler
 
 İlk oyun, kusursuz oyun, 25 oyun, bütün oyunları deneme, günlük seri, 100 öğrenilmiş soru ve
-seviye gibi hedefler için 12 rozet var (`js/rozetler.js`). Ana sayfanın altında listelenir.
+seviye gibi hedefler için 13 rozet var (`js/rozetler.js`). Oyunlar sayfasının altında listelenir.
 
 ## Puan, XP ve seviyeler
 
@@ -137,6 +144,8 @@ Bütün içerik `js/veri/` klasöründe, düz listeler hâlinde durur:
 index.html             Sayfa iskeleti
 css/style.css          Genel görünüm, ana sayfa, sonuç ekranı
 css/oyunlar.css        Oyun ekranları
+css/kesif.css          Keşif haritası ve ada ekranları
+js/kesif.js            Ada turları ve yıldızlar
 js/veri/               Oyunların bütün içeriği
 js/cekirdek.js         Yardımcılar, kayıt, XP/seviye, ses, kurulum ve sonuç ekranları
 js/ogrenme.js          Akıllı tekrar (hangi soru ne sıklıkla gelsin)
@@ -157,4 +166,4 @@ ikonlar/               Uygulama ikonları
 - Ülke sınırları: [Natural Earth](https://www.naturalearthdata.com/) (kamu malı),
   [world-atlas](https://github.com/topojson/world-atlas) paketi aracılığıyla
 - Bayrak resimleri: [flagcdn.com](https://flagcdn.com)
-- Yazı tipleri: Manrope ([Google Fonts](https://fonts.google.com), SIL Open Font License)
+- Yazı tipleri: Nunito ve Manrope ([Google Fonts](https://fonts.google.com), SIL Open Font License)

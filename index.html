@@ -19,9 +19,10 @@
   <link rel="apple-touch-icon" href="ikonlar/seyyah-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Nunito:wght@700..1000&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/oyunlar.css">
+  <link rel="stylesheet" href="css/kesif.css">
 </head>
 <body>
   <header class="ust">
@@ -30,8 +31,9 @@
         <img src="ikonlar/seyyah.svg" alt="" width="40" height="40">Seyyah
       </a>
       <nav class="ana-menu" aria-label="Ana menü">
-        <a href="#/" data-ikon="oyun">Oyunlar</a>
-        <a href="#/oyun/defter" data-ikon="defter">Seyahat Defteri</a>
+        <a href="#/" data-ikon="kesif">Keşif</a>
+        <a href="#/oyunlar" data-ikon="oyun">Oyunlar</a>
+        <a href="#/oyun/defter" data-ikon="defter">Defter</a>
         <a href="#/oyun/duello" data-ikon="duello">Düello</a>
       </nav>
       <a href="#/oyun/defter" class="oyuncu" id="oyuncu"></a>
@@ -97,6 +99,7 @@
   <script src="js/oyunlar/defter.js"></script>
 
   <!-- Uygulama (en son yüklenir) -->
+  <script src="js/kesif.js"></script>
   <script src="js/uygulama.js"></script>
 </body>
 </html>

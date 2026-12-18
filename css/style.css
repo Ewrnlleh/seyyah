@@ -85,7 +85,7 @@ h1, h2, h3 { font-weight: 800; line-height: 1.22; letter-spacing: -.035em; }
 .simge { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .ust { position: sticky; top: 0; z-index: 20; background: var(--kagit-acik); border-bottom: 1px solid var(--cizgi); }
 .ust-ic, .sahne, .alt { width: var(--genislik); margin-inline: auto; }
-.ust-ic, .logo, .ana-menu, .ana-menu a, .ayarlar, .ikon-btn, .btn, .gunluk-aksiyon, .tarih, .gunluk-seri, .katalog-ust, .katalog-ust h2, .filtreler, .filtreler button, .rastgele, .kart-ust, .oyun-karti small, .bolum-baslik { display: flex; align-items: center; gap: 8px; }
+.ust-ic, .logo, .ana-menu, .ana-menu a, .ayarlar, .ikon-btn, .btn, .katalog-ust, .katalog-ust h1, .filtreler, .filtreler button, .rastgele, .kart-ust, .oyun-karti small, .bolum-baslik { display: flex; align-items: center; gap: 8px; }
 .ust-ic { min-height: 76px; }
 .ust a, .btn, .oyun-karti { text-decoration: none; }
 .logo { font-size: 1.8rem; font-weight: 800; letter-spacing: -.06em; }
@@ -112,27 +112,8 @@ h1, h2, h3 { font-weight: 800; line-height: 1.22; letter-spacing: -.035em; }
 .btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
 .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 
-.gunluk-karti {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  min-height: clamp(286px, 25vw, 330px);
-  padding: 38px clamp(28px, 4vw, 62px);
-  background: linear-gradient(90deg, #032e2ade, #042e2ad4 30%, transparent 62%), #073633 url("../ikonlar/kapadokya.webp") center top / cover;
-  border-radius: 26px;
-  color: #fff;
-}
-.tarih { color: #ffda92; font-size: .8rem; font-weight: 800; letter-spacing: .115em; }
-.gunluk-karti h1 { font-size: clamp(2.5rem, 4.2vw, 3.75rem); letter-spacing: -.055em; margin: 12px 0 8px; }
-.gunluk-karti p { font-weight: 600; max-width: 44ch; font-size: 1.04rem; }
-.gunluk-aksiyon { margin-top: 26px; gap: 24px; }
-.gunluk-basla { color: #241e0f; background: #ff9e49; padding: 14px 23px; gap: 18px; }
-.gunluk-seri, .paylas { font-size: .92rem; font-weight: 700; }
-.gunluk-seri .simge { color: #ff9950; fill: currentColor; }
-.paylas { text-decoration: underline; }
 .katalog-ust { margin: 36px 0 22px; gap: 26px; }
-.katalog-ust h2, .bolum-baslik { font-size: 1.82rem; gap: 12px; }
+.katalog-ust h1, .bolum-baslik { font-size: 1.82rem; gap: 12px; }
 .katalog-ust small, .bolum-baslik small { font-size: .86rem; letter-spacing: 0; font-weight: 800; color: var(--cog); background: var(--cog-acik); padding: 5px 9px; border-radius: 10px; }
 .filtreler { gap: 6px; }
 .filtreler button, .rastgele { padding: 10px 16px; border-radius: 22px; font-size: .9rem; font-weight: 800; }
@@ -150,7 +131,7 @@ h1, h2, h3 { font-weight: 800; line-height: 1.22; letter-spacing: -.035em; }
 .kart-ust { justify-content: space-between; }
 .kart-ust h3 { font-size: 1.19rem; }
 .kart-ust .simge { width: 18px; color: var(--cog); transition: transform .2s; }
-.oyun-karti:hover .ok { transform: translateX(4px); }
+.oyun-karti:hover .simge-ok { transform: translateX(4px); }
 .oyun-karti p { color: var(--soluk); font-size: .9rem; margin-top: 7px; line-height: 1.5; }
 .oyun-karti small { margin-top: 12px; font-weight: 800; color: var(--cog); }
 .oyun-karti small .simge { width: 16px; }
@@ -270,6 +251,7 @@ h1, h2, h3 { font-weight: 800; line-height: 1.22; letter-spacing: -.035em; }
 
 /* ---------- Bildirim (kurdele) ve konfeti ---------- */
 .toast {
+  pointer-events: none;
   position: fixed;
   bottom: 24px;
   left: 50%;
@@ -425,8 +407,6 @@ html[data-tema] body { transition: background-color .3s, color .3s; }
   .logo img { width: 34px; height: 34px; }
   .ayarlar { gap: 0; }
   .sahne { margin-top: 18px; }
-  .gunluk-karti { background-position: center, 64% top; }
-  .gunluk-karti p { max-width: 29ch; }
   .katalog-ust { gap: 14px; }
   .filtreler button { padding: 10px 12px; }
   .kart-govde { padding: 14px; }
@@ -434,11 +414,10 @@ html[data-tema] body { transition: background-color .3s, color .3s; }
 @media (max-width: 720px) {
   .oyun-izgara { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
   .katalog-ust { flex-wrap: wrap; justify-content: space-between; margin: 24px 0 16px; }
-  .katalog-ust h2, .bolum-baslik { font-size: 1.45rem; gap: 8px; }
+  .katalog-ust h1, .bolum-baslik { font-size: 1.45rem; gap: 8px; }
   .filtreler { order: 3; width: 100%; }
   .filtreler button { justify-content: center; flex: 1; padding: 10px 6px; }
   .rastgele { padding: 9px 12px; font-size: .84rem; }
-  .gunluk-karti { background-image: linear-gradient(90deg, #032723ef, #002522ad 53%, transparent 96%), url("../ikonlar/kapadokya.webp"); }
   .defter-ozet { grid-template-columns: 1fr 1fr; }
   .defter-kita { grid-template-columns: 80px 1fr 70px; }
   .sonuc-istatistik div { padding: 10px 14px; min-width: 90px; }
@@ -450,14 +429,6 @@ html[data-tema] body { transition: background-color .3s, color .3s; }
   .ana-menu .simge { width: 17px; }
   .oyuncu { grid-template-columns: auto 50px; gap: 2px 6px; font-size: .75rem; }
   .seviye-rozet { width: 27px; height: 30px; font-size: .9rem; }
-  .gunluk-karti { min-height: 250px; padding: 24px 20px; border-radius: 20px; background-position: center, 62% top; }
-  .gunluk-karti h1 { font-size: clamp(1.75rem, 7.7vw, 2.5rem); margin: 16px 0 6px; }
-  .gunluk-karti p { font-size: .9rem; max-width: 23ch; }
-  .tarih { font-size: .65rem; }
-  .tarih .simge { width: 16px; }
-  .gunluk-aksiyon { margin-top: 20px; gap: 14px; }
-  .gunluk-basla { font-size: .87rem; padding: 10px 15px; gap: 10px; }
-  .gunluk-seri { font-size: .8rem; gap: 4px; text-shadow: 0 1px 4px #102522; }
   .oyun-izgara { gap: 12px; }
   .kart-govde { padding: 12px; }
   .kart-ust h3 { font-size: 1rem; }
@@ -470,11 +441,6 @@ html[data-tema] body { transition: background-color .3s, color .3s; }
   .ana-menu .simge, .oyuncu .xp-cubuk, .oyuncu .xp-yazi { display: none; }
   .oyuncu { grid-template-columns: auto; }
   .filtreler button { font-size: .82rem; gap: 4px; }
-  .gunluk-karti { padding: 18px 16px; }
-  .gunluk-aksiyon { gap: 9px; }
-  .gunluk-seri { font-size: .74rem; }
-  .gunluk-seri .simge { width: 15px; }
-  .gunluk-basla { gap: 6px; }
   .ikon-btn { width: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {

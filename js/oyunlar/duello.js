@@ -51,7 +51,7 @@
             oyna(sahne, ad, secim);
           }
         }, "Düelloyu başlat ⚔️")));
-    sahne.replaceChildren(Z.el("div", { class: "oyun-ust" }, Z.el("a", { class: "geri", href: "#/" }, "← Oyunlar")), kart);
+    sahne.replaceChildren(Z.el("div", { class: "oyun-ust" }, Z.el("a", { class: "geri", href: "#/oyunlar" }, "← Oyunlar")), kart);
   }
 
   function sorulariUret(n, konu) {

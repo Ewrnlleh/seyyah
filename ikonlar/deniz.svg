@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800" fill="none">
+  <defs>
+    <pattern id="dalgalar" width="349" height="207" patternUnits="userSpaceOnUse">
+      <g stroke-linecap="round">
+        <path d="M45 29q7-5 14 0t14 0t14 0m-33 7h19m101 103q7-6 14 0t14 0t14 0m-31 7h12m88-76h9m5 0h4M99 178h18" stroke="#faffec" stroke-width="2.5" opacity=".58"/>
+        <path d="M218 38h19m-14 5h5M28 108q4-4 8 0t8 0t8 0m238 59q6-5 12 0t12 0m-18 5h9" stroke="#047f96" stroke-width="2" opacity=".22"/>
+        <path d="M125 76q2 9 7 10-6 1-7 10-1-9-7-10 6-1 7-10M267 182l1 5 4 1-4 1-1 5-1-5-4-1 4-1Z" fill="#fff" opacity=".85"/>
+      </g>
+    </pattern>
+    <g id="gulls" stroke="#164e5d" stroke-width="3" stroke-linecap="round" opacity=".62">
+      <path d="M0 10q10-3 17 6Q20 3 33 1M37 29q7-4 14 2 4-9 12-9M-13 40q6-3 10 3 3-6 9-6"/>
+    </g>
+    <g id="point">
+      <path d="M0-85 14 0H-14Z" stroke="currentColor" stroke-width="2"/>
+      <path d="M0-85 14 0H0Z" fill="currentColor"/>
+    </g>
+    <g id="rose" color="#217d87">
+      <g stroke="currentColor">
+        <circle r="63" stroke-width="2"/>
+        <circle r="56" stroke-width="5" stroke-dasharray="1 6.33"/>
+        <circle r="50"/>
+        <circle r="32" stroke-width="2"/>
+      </g>
+      <g transform="rotate(45) scale(.65)">
+        <use href="#point"/><use href="#point" transform="rotate(90)"/><use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/>
+      </g>
+      <use href="#point"/><use href="#point" transform="rotate(90)"/><use href="#point" transform="rotate(180)"/><use href="#point" transform="rotate(270)"/>
+      <circle r="8" fill="currentColor"/>
+    </g>
+  </defs>
+  <path fill="url(#dalgalar)" d="M0 0h1440v800H0z"/>
+  <g stroke="#fff" opacity=".3" stroke-width="2">
+    <path d="M-50 203Q90 215 95 121T269-18M-30 220Q105 231 110 128T284-8M-20 242Q132 243 131 133T307-4"/>
+    <path d="M1510 590Q1270 573 1298 700T1050 840M1470 571Q1250 560 1276 694T990 845M1450 544Q1224 539 1252 691T954 832"/>
+  </g>
+  <use href="#gulls" transform="translate(261 135) rotate(9)"/>
+  <use href="#gulls" transform="translate(988 257) scale(.68) rotate(-15)"/>
+  <use href="#gulls" transform="translate(476 572) scale(.55)"/>
+  <use href="#rose" transform="translate(1287 119) rotate(14)" opacity=".34"/>
+  <g transform="translate(138 689) rotate(-12)" stroke-linejoin="round">
+    <ellipse rx="56" ry="12" fill="#32999e" opacity=".25"/>
+    <path d="M-42-3h87L28 10h-54Z" fill="#245568"/>
+    <path d="M-36-3H38" stroke="#ffb863" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-3-3V-67" stroke="#245568" stroke-width="3"/>
+    <path d="M-7-61Q-36-36-37-13Q-22-17-7-11Z" fill="#fffbea"/>
+    <path d="M2-56 37-10 2-13Z" fill="#ff7954"/>
+    <path d="M-4-71l-20 6 20 4Z" fill="#ed5f3b"/>
+    <path d="M-56 3h14m80 4h17m-81 8h43m-13 6h30" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

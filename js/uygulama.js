@@ -8,6 +8,7 @@
 
   // Aynı çizgi kalınlığı ve ölçüyle çizilen arayüz simgeleri.
   const yollar = {
+    kesif: "M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16",
     oyun: "M8 6h8q4 0 5 6l1 5q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-5q1-6 5-6ZM6 11h4m-2-2v4m7-1h.2m2-2h.2",
     defter: "M5 5q0-2 2-2h12v18H7q-2 0-2-2ZM5 17h14M3 7h4m-4 6h4m4-5h4",
     duello: "M3 3l4 1 12 13-2 2L4 7Zm12 17 5-5m-2 3 3 3M14 7l3-3 4-1-1 4-3 3M4 15l5 5m-6 1 7-7",
@@ -25,7 +26,7 @@
     kupa: "M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-4 1h8"
   };
   function simge(ad) {
-    return Z.svg("svg", { class: "simge " + ad, viewBox: "0 0 24 24", "aria-hidden": "true" },
+    return Z.svg("svg", { class: "simge simge-" + ad, viewBox: "0 0 24 24", "aria-hidden": "true" },
       Z.svg("path", { d: yollar[ad] }));
   }
 
@@ -54,8 +55,8 @@
   }
 
   let secili = "tumu";
-  function anaSayfa() {
-    document.title = "Seyyah — Oynayarak Tarih ve Coğrafya";
+  function katalog() {
+    document.title = "Oyunlar — Seyyah";
     const liste = Z.oyunlar.filter((o) => o.kategori !== "ozel");
     const oyunlar = Z.el("div", { class: "oyun-izgara" });
     const filtreler = Z.el("div", { class: "filtreler", role: "group", "aria-label": "Oyun kategorisi" });
@@ -74,10 +75,9 @@
     }
     guncelle();
     sahne.replaceChildren(
-      gunlukKarti(),
       Z.el("section", { class: "katalog" },
         Z.el("div", { class: "katalog-ust" },
-          Z.el("h2", {}, "Oyunlar", sayi), filtreler,
+          Z.el("h1", {}, "Oyunlar", sayi), filtreler,
           Z.el("button", { class: "rastgele", type: "button",
             onclick: () => { location.hash = "#/oyun/" + Z.rastgele(secilenler()).id; }
           }, simge("zar"), "Rastgele oyna")),
@@ -88,16 +88,13 @@
 
   function gunlukKarti() {
     const g = Z.gunluk();
-    const tarih = new Date().toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
     return Z.el("section", { class: "gunluk-karti" },
-      Z.el("div", { class: "tarih" }, simge("gun"), tarih.toLocaleUpperCase("tr-TR")),
-      Z.el("h1", {}, "Günün Soruları"),
-      Z.el("p", {}, g.cozuldu ? "Bugün " + g.puan + " puan kazandın. Serin " + g.seri + " güne ulaştı."
-        : "Tarih ve coğrafyadan 5 soru çöz, 1,5 kat XP kazan."),
-      Z.el("div", { class: "gunluk-aksiyon" },
-        Z.el("a", { class: "btn gunluk-basla", href: "#/oyun/gunluk" }, g.cozuldu ? "Tekrar çöz" : "Hemen başla", simge("ok")),
-        g.paylas ? Z.el("button", { class: "paylas", type: "button", onclick: () => Z.paylas(g.paylas) }, "Paylaş")
-          : Z.el("span", { class: "gunluk-seri" }, simge("seri"), g.seri + " günlük seri")));
+      Z.el("div", { class: "gunluk-metin" },
+        Z.el("h2", {}, "Günün Soruları"),
+        Z.el("p", {}, g.cozuldu ? g.puan + " puan · " + g.seri + " günlük seri" : "5 soru · 1,5 kat XP")),
+      g.paylas ? Z.el("button", { class: "paylas", type: "button", onclick: () => Z.paylas(g.paylas) }, "Paylaş") : null,
+      Z.el("a", { class: "btn gunluk-basla", href: "#/oyun/gunluk" },
+        g.cozuldu ? "Tekrar" : "Başla", simge("ok")));
   }
 
   function oyunKarti(o) {
@@ -148,8 +145,15 @@
     window.scrollTo(0, 0);
     const m = location.hash.match(/^#\/oyun\/([\w-]+)/);
     const oyun = m && Z.oyunBul(m[1]);
+    const katalogAcik = location.hash === "#/oyunlar";
+    const harita = !oyun && !katalogAcik;
+    const kesif = harita || !!oyun?.kesif;
+    document.body.classList.toggle("deniz", kesif);
+    sahne.classList.toggle("kesif", harita);
+    sahne.classList.toggle("ada-tur", !!oyun?.kesif);
+    const bolum = kesif || oyun?.id === "gunluk" ? "kesif" : ["defter", "duello"].includes(oyun?.id) ? oyun.id : "oyun";
     for (const a of document.querySelectorAll(".ana-menu a")) {
-      const aktif = a.dataset.ikon === (oyun?.kategori === "ozel" && oyun.id !== "gunluk" ? oyun.id : "oyun");
+      const aktif = a.dataset.ikon === bolum;
       if (aktif) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     }
@@ -158,8 +162,11 @@
       oyun.baslat(sahne);
       const baslik = sahne.querySelector(".kurulum-baslik .ikon");
       if (baslik) baslik.replaceWith(kapak(oyun.id));
+    } else if (katalogAcik) {
+      katalog();
     } else {
-      anaSayfa();
+      document.title = "Keşif Adaları — Seyyah";
+      Z.kesif(sahne, gunlukKarti());
     }
   };
 

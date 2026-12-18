@@ -228,6 +228,7 @@
   };
 
   Z.konfeti = function (adet = 90) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const renkler = ["#b8381f", "#1d6b63", "#1b3550", "#c4922b", "#1f1a14", "#e08a70", "#ecd394"];
     for (let i = 0; i < adet; i++) {
       const p = Z.el("div", {
@@ -256,7 +257,9 @@
     const sayaclar = {};
     const kutu = Z.el("div", { class: "sayaclar" });
     const kok = Z.el("div", { class: "oyun-ust" },
-      Z.el("a", { class: "geri", href: "#/" }, "← Oyunlar"),
+      tanim.id === "gunluk"
+        ? Z.el("a", { class: "geri", href: "#/" }, "← Keşif")
+        : Z.el("a", { class: "geri", href: "#/oyunlar" }, "← Oyunlar"),
       Z.el("h2", {}, Z.el("span", {}, tanim.ikon), tanim.ad),
       kutu);
     return {
@@ -303,7 +306,7 @@
     }, "Başla ▶");
 
     sahne.replaceChildren(
-      Z.el("div", { class: "oyun-ust" }, Z.el("a", { class: "geri", href: "#/" }, "← Oyunlar")),
+      Z.el("div", { class: "oyun-ust" }, Z.el("a", { class: "geri", href: "#/oyunlar" }, "← Oyunlar")),
       Z.el("div", { class: "kurulum" },
         Z.el("div", { class: "kurulum-baslik" },
           Z.el("span", { class: "ikon" }, tanim.ikon),
@@ -376,7 +379,7 @@
           s.paylas ? Z.el("button", { class: "btn tar", type: "button", onclick: () => Z.paylas(s.paylas) }, "📤 Sonucu paylaş") : null,
           Z.el("button", { class: "btn " + (tanim.kategori === "ozel" ? "" : tanim.kategori), type: "button", onclick: s.tekrar }, "↻ Tekrar oyna"),
           Z.el("button", { class: "btn ikincil", type: "button", onclick: () => Z.rotaCiz() }, "⚙ Ayarları değiştir"),
-          Z.el("a", { class: "btn ikincil", href: "#/" }, "🏠 Oyunlar"))
+          Z.el("a", { class: "btn ikincil", href: "#/oyunlar" }, "🏠 Oyunlar"))
       )
     );
   };

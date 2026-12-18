@@ -7,7 +7,9 @@
      (anahtar verilirse cevap akıllı tekrar için kaydedilir)
      sure: soru başına saniye (0 = süresiz),
      tekrar: aynı ayarlarla yeniden başlatan fonksiyon,
-     sayaclar(i, sonuclar): isteğe bağlı; üst sayaçları kendin belirlemek için (ör. düello),
+     ust, sayaclar(i, sonuclar): isteğe bağlı özel başlık ve sayaçlar,
+     ogrenmeId: tekrar kayıtlarının tutulacağı oyun (varsayılan tanim.id),
+     sonuc(s): ortak sonuç ekranının yerine geçen özel kapanış,
      bitince(s): isteğe bağlı; s.sonuclar = [{ dogru, kazanc, hiz }] soru sırasıyla
    })
    ========================================================== */
@@ -23,10 +25,10 @@
     const hatalar = [];
     const sonuclar = []; // soru başına sonuç (paylaşma ve düello için)
 
-    const ust = Z.oyunUst(tanim);
+    const ust = ayar.ust || Z.oyunUst(tanim);
     const cubuk = Z.el("div", { class: "zaman-dolu" });
     const zamanCubugu = Z.el("div", { class: "zaman-cubugu" }, cubuk);
-    if (!sure) zamanCubugu.style.visibility = "hidden";
+    if (!sure) zamanCubugu.hidden = true;
     const soruKart = Z.el("div", { class: "soru-kart" });
     const secenekKutu = Z.el("div", { class: "secenekler" });
     const bilgiYeri = Z.el("div", { "aria-live": "polite" });
@@ -94,7 +96,7 @@
       clearInterval(zamanId);
       const s = sorular[i];
       const dogru = secilen === s.cevap;
-      if (s.anahtar != null) Z.ogrenme.kaydet(tanim.id, s.anahtar, dogru);
+      if (s.anahtar != null) Z.ogrenme.kaydet(ayar.ogrenmeId || tanim.id, s.anahtar, dogru);
 
       secenekKutu.querySelectorAll(".secenek").forEach((b) => {
         b.disabled = true;
@@ -136,6 +138,7 @@
             s.bilgi ? Z.el("div", { class: "ek" }, s.bilgi) : null),
           devam));
       devam.focus({ preventScroll: true });
+      if (devam.getBoundingClientRect().bottom > innerHeight) devam.scrollIntoView({ block: "nearest" });
     }
 
     function ilerle() {
@@ -156,12 +159,13 @@
         tekrar: ayar.tekrar
       };
       if (ayar.bitince) Object.assign(s, ayar.bitince(s) || {}); // ör. günün sorusu serisi
-      Z.sonuc(sahne, tanim, s);
+      if (ayar.sonuc) ayar.sonuc(s);
+      else Z.sonuc(sahne, tanim, s);
     }
 
     /* 1-4 tuşlarıyla cevap ver (Enter, odaktaki "Devam" düğmesine basar) */
     Z.tus((e) => {
-      if (cevaplandi || !sahne.contains(secenekKutu) || !/^[1-9]$/.test(e.key)) return;
+      if (e.repeat || cevaplandi || !sahne.contains(secenekKutu) || !/^[1-9]$/.test(e.key)) return;
       const b = secenekKutu.children[Number(e.key) - 1];
       if (b) {
         e.preventDefault();

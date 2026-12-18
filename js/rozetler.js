@@ -12,6 +12,7 @@
   const normalOyunlar = () => Z.oyunlar.filter((o) => o.kategori === "cog" || o.kategori === "tar");
 
   const ROZETLER = [
+    { id: "ada-kasifi", ikon: "🏝️", ad: "Ada Kâşifi", aciklama: "Keşif Adaları’nda 9 yıldız topla.", kosul: () => Z.adaYildizlari() === 9 },
     { id: "ilk-adim", ikon: "👣", ad: "İlk Adım", aciklama: "İlk oyununu bitir.", kosul: (s) => s.bitirilen >= 1 },
     { id: "kusursuz", ikon: "💯", ad: "Kusursuz", aciklama: "Bir oyunda en az 5 sorunun hepsini doğru bil.", kosul: (s) => Object.keys(s.kusursuz).length >= 1 },
     { id: "azimli", ikon: "💪", ad: "Azimli", aciklama: "25 oyun bitir.", kosul: (s) => s.bitirilen >= 25 },
@@ -35,7 +36,7 @@
     /* Bir oyun bittiğinde Z.sonuc çağırır */
     oyunBitti(tanim, sonuc) {
       const s = ist();
-      if (tanim.kategori === "cog" || tanim.kategori === "tar") {
+      if (tanim.kesif || tanim.kategori === "cog" || tanim.kategori === "tar") {
         s.bitirilen++;
         s.oyunlar[tanim.id] = (s.oyunlar[tanim.id] || 0) + 1;
         if (sonuc.toplam >= 5 && sonuc.dogru === sonuc.toplam) s.kusursuz[tanim.id] = 1;

@@ -59,7 +59,7 @@
     const say = (m, f) => [...m.values()].filter(f).length;
 
     const ust = Z.el("div", { class: "oyun-ust" },
-      Z.el("a", { class: "geri", href: "#/" }, "← Oyunlar"),
+      Z.el("a", { class: "geri", href: "#/oyunlar" }, "← Oyunlar"),
       Z.el("h2", {}, Z.el("span", {}, "📔"), "Seyahat Defteri"));
 
     const seviye = Z.seviye(Z.xp());
@@ -224,7 +224,7 @@
     if (k === "rozetler") return nesne(v) && Object.values(v).every(tarih);
     const oyun = /^(ayar|rekor|ogren):([\w-]+)$/.exec(k);
     if (!oyun || !Z.oyunBul(oyun[2])) return false;
-    if (oyun[1] === "rekor") return sayi(v);
+    if (oyun[1] === "rekor") return sayi(v) && (!Z.oyunBul(oyun[2]).kesif || v <= 3);
     if (!nesne(v)) return false;
     if (oyun[1] === "ogren") return Object.values(v).every((n) => sayi(n) && n <= 5);
     if (k === "ayar:duello") return ["karisik", "cog", "tar"].includes(v.konu) &&
