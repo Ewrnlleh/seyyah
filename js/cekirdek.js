@@ -117,13 +117,13 @@
     const kap = document.getElementById("oyuncu");
     if (!kap) return;
     const s = Z.seviye(Z.xp());
+    kap.title = s.unvan + " · " + s.xp + " / " + s.son + " XP · " + Z.ogrenme.ogrenilenToplam() + " soru öğrenildi";
     kap.replaceChildren(
-      Z.el("span", { class: "seviye-rozet", title: s.aciklama }, "Sv. " + s.n),
-      Z.el("span", { class: "unvan", title: s.aciklama }, s.unvan),
-      Z.el("div", { class: "xp-cubuk", title: `${s.xp} / ${s.son} XP` },
-        Z.el("div", { class: "xp-dolu", style: { width: Math.round(s.oran * 100) + "%" } })),
-      Z.el("span", { class: "xp-yazi" }, s.xp + " XP")
+      Z.el("span", { class: "seviye-rozet" }, s.n),
+      Z.el("span", { class: "xp-yazi" }, s.xp + " XP"),
+      Z.el("span", { class: "xp-cubuk" }, Z.el("span", { class: "xp-dolu", style: { width: Math.round(s.oran * 100) + "%" } }))
     );
+    kap.setAttribute("aria-label", "Seviye " + s.n + ", " + kap.title);
   };
 
   /* ---------- Sayfa değişince temizlenen zamanlayıcı ve dinleyiciler ---------- */
@@ -202,7 +202,7 @@
     uygula(t) {
       document.documentElement.dataset.tema = t;
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = t === "gece" ? "#121b26" : "#efe5cf";
+      if (meta) meta.content = t === "gece" ? "#102522" : "#f7f8f5";
     },
     degistir() {
       const yeni = Z.tema.al() === "gece" ? "gunduz" : "gece";
@@ -252,6 +252,7 @@
   /* ---------- Ortak oyun üst çubuğu ---------- */
   const SAYAC_ADLARI = { soru: "Soru", tur: "Tur", puan: "Puan", seri: "Seri", sure: "Süre" };
   Z.oyunUst = function (tanim) {
+    window.scrollTo(0, 0);
     const sayaclar = {};
     const kutu = Z.el("div", { class: "sayaclar" });
     const kok = Z.el("div", { class: "oyun-ust" },
@@ -329,12 +330,13 @@
         zayifSatiri(tanim.id)
       )
     );
-    baslatBtn.focus();
+    baslatBtn.focus({ preventScroll: true });
   };
 
   /* ---------- Sonuç ekranı ----------
      s: { puan, dogru, toplam, hatalar: [{ soru, cevap, not }], ek: [[ad, deger]], xp, tekrar } */
   Z.sonuc = function (sahne, tanim, s) {
+    window.scrollTo(0, 0);
     const eskiRekor = Z.rekor(tanim.id);
     const yeniRekor = s.puan > eskiRekor;
     if (yeniRekor) Z.kayit.yaz("rekor:" + tanim.id, s.puan);

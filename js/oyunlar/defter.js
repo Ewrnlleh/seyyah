@@ -62,7 +62,9 @@
       Z.el("a", { class: "geri", href: "#/" }, "← Oyunlar"),
       Z.el("h2", {}, Z.el("span", {}, "📔"), "Seyahat Defteri"));
 
+    const seviye = Z.seviye(Z.xp());
     const ozet = Z.el("div", { class: "defter-ozet" },
+      kutu(seviye.n, "", seviye.unvan),
       kutu(say(ulkeDuzey, (d) => d > 0), "/" + VERI.ulkeler.length, "ülke keşfedildi"),
       kutu(say(ulkeDuzey, (d) => d >= 3), "/" + VERI.ulkeler.length, "ülke öğrenildi"),
       kutu(say(ilDuzey, (d) => d >= 3), "/81", "il öğrenildi"),
@@ -90,6 +92,7 @@
       yedekBolumu());
 
     H.ulkeler().then((ulkeler) => {
+      if (!dunyaKap.isConnected) return;
       dunyaCiz(dunyaKap, ulkeler, ulkeDuzey);
       turkiyeCiz(trKap, ulkeler, ilDuzey);
     }).catch(() => {
@@ -181,7 +184,10 @@
   /* ---------- Yedekleme ---------- */
   const ONEK = "zm:";
   function yedekBolumu() {
-    const dosya = Z.el("input", { type: "file", accept: "application/json,.json", hidden: true, onchange: () => yukle(dosya.files[0]) });
+    const dosya = Z.el("input", { type: "file", accept: "application/json,.json", hidden: true, onchange: () => {
+      yukle(dosya.files[0]);
+      dosya.value = "";
+    } });
     return Z.el("section", { class: "defter-yedek" },
       Z.el("h3", { class: "defter-baslik" }, "💾 İlerlemeni yedekle"),
       Z.el("p", { class: "defter-giris" },
@@ -193,11 +199,61 @@
         dosya));
   }
 
-  function indir() {
+  function kayitlariOku() {
     const veri = {};
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (k.startsWith(ONEK)) veri[k] = localStorage.getItem(k);
+    }
+    return veri;
+  }
+
+  const nesne = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+  const sayi = (v) => Number.isSafeInteger(v) && v >= 0;
+  const tarih = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && Number.isFinite(Date.parse(v));
+
+  function kayitGecerli(k, v) {
+    if (k === "xp") return sayi(v);
+    if (k === "ses") return typeof v === "boolean";
+    if (k === "tema") return v === "gece" || v === "gunduz";
+    if (k === "gunluk") return nesne(v) && tarih(v.son) && sayi(v.seri) && sayi(v.enIyi) &&
+      sayi(v.puan) && typeof v.kutular === "string" && /^[🟩🟥]{5}$/u.test(v.kutular);
+    if (k === "istatistik") return nesne(v) && sayi(v.bitirilen) &&
+      nesne(v.oyunlar) && Object.values(v.oyunlar).every(sayi) &&
+      nesne(v.kusursuz) && Object.values(v.kusursuz).every((n) => n === 1);
+    if (k === "rozetler") return nesne(v) && Object.values(v).every(tarih);
+    const oyun = /^(ayar|rekor|ogren):([\w-]+)$/.exec(k);
+    if (!oyun || !Z.oyunBul(oyun[2])) return false;
+    if (oyun[1] === "rekor") return sayi(v);
+    if (!nesne(v)) return false;
+    if (oyun[1] === "ogren") return Object.values(v).every((n) => sayi(n) && n <= 5);
+    if (k === "ayar:duello") return ["karisik", "cog", "tar"].includes(v.konu) &&
+      ["5", "10"].includes(v.tur) && Array.isArray(v.adlar) && v.adlar.length === 2 &&
+      v.adlar.every((ad) => typeof ad === "string");
+    return Object.values(v).every((x) => typeof x === "string");
+  }
+
+  function ilerlemeVar(veri) {
+    let varMi = false;
+    for (const [anahtar, ham] of Object.entries(veri)) {
+      if (!anahtar.startsWith(ONEK) || typeof ham !== "string") throw new Error("biçim");
+      const k = anahtar.slice(ONEK.length);
+      const v = JSON.parse(ham);
+      if (!kayitGecerli(k, v)) throw new Error("kayıt");
+      if (k === "gunluk" || (k === "istatistik" && v.bitirilen > 0) ||
+          ((k === "xp" || k.startsWith("rekor:")) && v > 0) ||
+          ((k === "rozetler" || k.startsWith("ogren:")) && Object.keys(v).length)) varMi = true;
+    }
+    return varMi;
+  }
+
+  function indir() {
+    let veri;
+    try {
+      veri = kayitlariOku();
+      if (!ilerlemeVar(veri)) return Z.toast("Henüz yedeklenecek ilerleme yok.");
+    } catch {
+      return Z.toast("⚠️ Kayıtlar okunamadı. Yedek oluşturulmadı.");
     }
     const blob = new Blob([JSON.stringify({ uygulama: "seyyah", surum: 1, tarih: new Date().toISOString(), veri }, null, 1)], { type: "application/json" });
     const a = Z.el("a", { href: URL.createObjectURL(blob), download: `seyyah-yedek-${Z.rozetler.bugun()}.json` });
@@ -207,21 +263,45 @@
     Z.toast("💾 Yedek indirildi.");
   }
 
-  function yukle(f) {
+  // Önce yeni değerleri yaz. Yer kalmazsa eklenen anahtarları kaldırıp eski değerleri geri getir.
+  function kayitlariDegistir(veri) {
+    const eski = kayitlariOku();
+    try {
+      for (const [k, v] of Object.entries(veri)) localStorage.setItem(k, v);
+      for (const k of Object.keys(eski)) if (!(k in veri)) localStorage.removeItem(k);
+      return true;
+    } catch {
+      for (const k of Object.keys(veri)) if (!(k in eski)) localStorage.removeItem(k);
+      for (const [k, v] of Object.entries(eski)) {
+        if (localStorage.getItem(k) !== v) localStorage.setItem(k, v);
+      }
+      return false;
+    }
+  }
+
+  async function yukle(f) {
     if (!f) return;
-    f.text().then((metin) => {
-      const y = JSON.parse(metin);
-      if (!y || y.uygulama !== "seyyah" || typeof y.veri !== "object") throw new Error("biçim");
-      const anahtarlar = Object.keys(y.veri).filter((k) => k.startsWith(ONEK) && typeof y.veri[k] === "string");
+    let y;
+    try {
+      y = JSON.parse(await f.text());
+      if (!y || y.uygulama !== "seyyah" || y.surum !== 1 || !nesne(y.veri)) throw new Error("biçim");
+      if (!ilerlemeVar(y.veri)) return Z.toast("Bu yedekte ilerleme yok. Kayıtların değişmedi.");
+    } catch {
+      return Z.toast("⚠️ Yedek bozuk veya desteklenmiyor. Kayıtların değişmedi.");
+    }
+    try {
       if (!window.confirm(`Bu yedek ${y.tarih ? new Date(y.tarih).toLocaleDateString("tr-TR") : ""} tarihli. ` +
         "Yüklersen bu tarayıcıdaki şimdiki ilerlemenin yerini alacak. Devam edilsin mi?")) return;
-      Object.keys(localStorage).filter((k) => k.startsWith(ONEK)).forEach((k) => localStorage.removeItem(k));
-      anahtarlar.forEach((k) => localStorage.setItem(k, y.veri[k]));
-      Z.tema.uygula(Z.tema.al());
-      Z.oyuncuCiz();
-      Z.toast("✅ Yedek yüklendi; kaldığın yerden devam!");
-      Z.rotaCiz();
-    }).catch(() => Z.toast("⚠️ Bu dosya bir Seyyah yedeği değil ya da bozuk."));
+      if (!kayitlariDegistir(y.veri)) return Z.toast("⚠️ Yedek yazılamadı. Eski kayıtların korundu.");
+    } catch {
+      return Z.toast("⚠️ Tarayıcı depolamasına erişilemedi. Kayıtlarını kontrol et.");
+    }
+    Z.tema.uygula(Z.tema.al());
+    Z.ses.acik = Z.kayit.al("ses", true);
+    Z.ayarCiz();
+    Z.oyuncuCiz();
+    Z.toast("✅ Yedek yüklendi. Kaldığın yerden devam!");
+    Z.rotaCiz();
   }
 
   Z.oyunEkle(tanim);

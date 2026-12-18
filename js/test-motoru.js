@@ -3,7 +3,7 @@
    Başkentler, bayraklar ve plaka oyunları bunu kullanır.
 
    Z.coktanSecmeli(sahne, tanim, {
-     sorular: [{ ust, metin | dugum, secenekler, cevap, bilgi, hataSoru, anahtar }],
+     sorular: [{ ust, metin | dugum | resim, secenekler, cevap, bilgi, hataSoru, anahtar }],
      (anahtar verilirse cevap akıllı tekrar için kaydedilir)
      sure: soru başına saniye (0 = süresiz),
      tekrar: aynı ayarlarla yeniden başlatan fonksiyon,
@@ -39,18 +39,38 @@
     }
 
     function soruGoster() {
-      cevaplandi = false;
+      window.scrollTo(0, 0);
       const s = sorular[i];
       sayaclariGuncelle();
+      bilgiYeri.replaceChildren();
+      if (!s.resim) return soruyuAc(s, s.dugum || Z.el("div", { class: "soru-metin" }, s.metin));
+
+      // Görsel hazır olmadan seçenekleri ve sayacı etkinleştirme.
+      secenekKutu.replaceChildren();
+      cubuk.style.width = "0%";
+      const durum = Z.el("div", { role: "status" }, "Görsel yükleniyor…");
+      soruKart.replaceChildren(durum);
+      const img = Z.el("img", { ...s.resim, draggable: "false" });
+      img.onload = () => {
+        if (durum.isConnected) soruyuAc(s, img);
+      };
+      img.onerror = () => {
+        if (!durum.isConnected) return;
+        durum.textContent = "Görsel yüklenemedi. Bağlantını kontrol et.";
+        soruKart.appendChild(Z.el("button", { class: "btn cog", type: "button", onclick: soruGoster }, "Tekrar dene"));
+      };
+    }
+
+    function soruyuAc(s, icerik) {
+      cevaplandi = false;
       soruKart.replaceChildren(
-        s.ust ? Z.el("div", { class: "soru-ust-yazi" }, s.ust) : null,
-        s.dugum || Z.el("div", { class: "soru-metin" }, s.metin)
+        ...(s.ust ? [Z.el("div", { class: "soru-ust-yazi" }, s.ust)] : []),
+        icerik
       );
       secenekKutu.replaceChildren(...s.secenekler.map((sec, k) =>
         Z.el("button", { class: "secenek", type: "button", "data-deger": sec, onclick: () => cevapla(sec) },
           Z.el("span", { class: "tus" }, k + 1),
           Z.el("span", {}, sec))));
-      bilgiYeri.replaceChildren();
       if (sure) zamanlayiciBaslat();
     }
 
@@ -95,7 +115,8 @@
         Z.ses.dogru();
       } else {
         seri = 0;
-        hatalar.push({ soru: s.hataSoru || s.metin, cevap: s.cevap, not: s.bilgi });
+        const soru = typeof s.hataSoru === "function" ? s.hataSoru() : s.hataSoru || s.metin;
+        hatalar.push({ soru, cevap: s.cevap, not: s.bilgi });
         Z.ses.yanlis();
       }
       sonuclar.push({ dogru, kazanc, hiz: hizBonusu });

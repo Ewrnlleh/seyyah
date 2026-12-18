@@ -89,6 +89,7 @@
     hazirla().then(kur).catch(() => hataGoster(kap, () => oyna(sahne, secim)));
 
     function kur(h) {
+      if (!kap.isConnected) return;
       const { svg, isaretKatmani } = haritaKur(kap, h);
       const havuz = VERI.iller.filter((il) => secim.bolge === "tumu" || il.bolge === secim.bolge);
       const sorular = Z.akilliSec(tanim.id, havuz, Math.min(10, havuz.length), (il) => il.plaka);
@@ -176,6 +177,7 @@
     const { kap } = iskelet(sahne, bilgi, lejant);
 
     hazirla().then((h) => {
+      if (!kap.isConnected) return;
       const { svg, isaretKatmani } = haritaKur(kap, h);
       if (secim.bolge === "tumu") svg.classList.add("etiketsiz"); // kalabalık olmasın: ad üzerine gelince
       const a = svg.getScreenCTM().a;

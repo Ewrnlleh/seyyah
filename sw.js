@@ -3,7 +3,7 @@
    - Harita verisi ve bayraklar: önce önbellekten (değişmezler), yoksa ağdan alınıp saklanır.
    Kurulumda index.html okunur ve içindeki bütün CSS/JS dosyaları önbelleğe alınır;
    böylece yeni bir dosya eklendiğinde bu listeyi güncellemek gerekmez. */
-const ONBELLEK = "zm-v2";
+const ONBELLEK = "seyyah-v3";
 const HARITA = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json";
 
 self.addEventListener("install", (e) => {
@@ -13,7 +13,8 @@ self.addEventListener("install", (e) => {
     const html = await sayfa.clone().text();
     await c.put("./", sayfa);
     const dosyalar = [...html.matchAll(/(?:src|href)="([^"#:]+\.(?:js|css|png|webmanifest))"/g)].map((m) => m[1]);
-    await c.addAll(dosyalar);
+    await c.addAll([...dosyalar, "ikonlar/kapadokya.webp", "ikonlar/oyunlar.webp",
+      "ikonlar/seyyah.svg", "ikonlar/seyyah-192.png", "ikonlar/seyyah-512.png", "ikonlar/seyyah-maskeli-512.png"]);
     // Harita verisi büyük ama tek dosya; internetsiz harita oyunları için baştan alınır
     try { await c.add(new Request(HARITA, { mode: "cors" })); } catch (hata) { /* sonra yeniden denenir */ }
     self.skipWaiting();
@@ -22,7 +23,7 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
-    for (const ad of await caches.keys()) if (ad !== ONBELLEK) await caches.delete(ad);
+    for (const ad of await caches.keys()) if (ad === "zm-v2" || (ad.startsWith("seyyah-") && ad !== ONBELLEK)) await caches.delete(ad);
     await self.clients.claim();
   })());
 });

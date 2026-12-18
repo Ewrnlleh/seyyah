@@ -85,13 +85,16 @@
   }
 
   function oyna(sahne, secim) {
-    sahne.replaceChildren(Z.oyunUst(tanim).kok,
+    const ust = Z.oyunUst(tanim);
+    sahne.replaceChildren(ust.kok,
       Z.el("div", { class: "harita-yukleniyor" }, "🧱 Sınırlar hesaplanıyor…"));
     hazirla().then((h) => {
+      if (!sahne.contains(ust.kok)) return;
       const havuz = h.ulkeler.filter((u) => VERI.kitaUyar(u, secim.kita) && h.bilgi.get(u).komsular.length);
       const sorular = Z.akilliSec(tanim.id, havuz, Math.min(TUR, havuz.length), (u) => u.ad).map((u) => soruUret(u, h));
       Z.coktanSecmeli(sahne, tanim, { sorular, sure: Number(secim.sure), tekrar: () => oyna(sahne, secim) });
     }).catch(() => {
+      if (!sahne.contains(ust.kok)) return;
       sahne.replaceChildren(Z.oyunUst(tanim).kok, Z.el("div", { class: "harita-yukleniyor" },
         "⚠️ Sınır verisi yüklenemedi. İnternet bağlantını kontrol edip ",
         Z.el("button", { class: "btn", type: "button", onclick: () => oyna(sahne, secim) }, "tekrar dene")));

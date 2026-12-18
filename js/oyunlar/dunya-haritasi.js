@@ -34,7 +34,7 @@
     kategori: "cog",
     aciklama: "Adı verilen ülkeyi dünya haritasında bul ve tıkla.",
     nasil: "Üstte bir ülke adı çıkar; haritada o ülkeye tıkla. İlk denemede bulursan 20, ikinci denemede 10 puan alırsın. " +
-      "Fare tekerleğiyle yakınlaşıp haritayı sürükleyebilirsin.",
+      "Haritayı sürükleyebilir, iki parmakla veya fare tekerleğiyle yakınlaşabilirsin.",
     baslat
   };
 
@@ -83,6 +83,7 @@
     });
 
     function kur(h) {
+      if (!kap.isConnected) return;
       const gorunum = secim.kita === "tumu" ? h.dunya : H.bolgeKutusu(KITA_KUTULARI[secim.kita], h.proj);
       const veriNo = new Map(VERI.ulkeler.filter((v) => v.no).map((v) => [v.no, v]));
       const svg = Z.svg("svg", { role: "img", "aria-label": "Dünya haritası" });
@@ -114,7 +115,9 @@
       const sorular = Z.akilliSec(tanim.id, adaylar, Math.min(TUR, adaylar.length), (v) => v.ad);
 
       kap.replaceChildren(svg);
-      H.yakinlastirma(svg, kap, gorunum);
+      const dunya = secim.kita === "tumu";
+      kap.classList.toggle("dunya-genis", dunya);
+      const gorus = H.yakinlastirma(svg, kap, gorunum, dunya);
 
       let i = 0, puan = 0, seri = 0, enIyiSeri = 0, dogruSayisi = 0, deneme = 0, cozuldu = false;
       const hatalar = [];
@@ -179,6 +182,7 @@
           Z.ses.dogru();
         } else {
           seri = 0;
+          gorus.ortala(anaKutu.get(hedef.no));
           halka(hedef.no);
           hatalar.push({ soru: "🗺️ " + hedef.ad, cevap: hedef.kita + " · başkenti " + hedef.baskent, not: hedef.not });
         }

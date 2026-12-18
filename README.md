@@ -18,7 +18,7 @@ Sonra tarayıcıda `http://localhost:8123` adresine git.
 
 ### Telefona yükleme
 
-Site bir PWA'dır: telefonda tarayıcının "Ana ekrana ekle" seçeneğiyle (ya da üst çubuktaki 📲
+Site bir PWA'dır: telefonda tarayıcının "Ana ekrana ekle" seçeneğiyle (ya da üst çubuktaki indirme
 düğmesiyle) uygulama gibi yüklenebilir. İlk açılıştan sonra harita dahil her şey önbelleğe
 alınır, böylece internet olmadan da oynanır. Service worker yalnızca `http(s)` üzerinden
 çalışır; dosyaya çift tıklayarak açınca devre dışıdır.
@@ -73,7 +73,7 @@ cihazda **geri yükleyebilirsin**.
 
 ## Gece atlası
 
-Başlıktaki 🌙 düğmesi koyu temaya geçirir. Seçim kaydedilir; hiç seçilmediyse cihazın açık/koyu
+Başlıktaki ay simgesi koyu temaya geçirir. Seçim kaydedilir; hiç seçilmediyse cihazın açık/koyu
 ayarı izlenir. Renkler `css/style.css` içindeki değişkenlerden gelir; gece teması bu değişkenleri
 `[data-tema="gece"]` altında yeniden tanımlar.
 
@@ -157,4 +157,4 @@ ikonlar/               Uygulama ikonları
 - Ülke sınırları: [Natural Earth](https://www.naturalearthdata.com/) (kamu malı),
   [world-atlas](https://github.com/topojson/world-atlas) paketi aracılığıyla
 - Bayrak resimleri: [flagcdn.com](https://flagcdn.com)
-- Yazı tipleri: Fraunces, Manrope ve JetBrains Mono ([Google Fonts](https://fonts.google.com), SIL Open Font License)
+- Yazı tipleri: Manrope ([Google Fonts](https://fonts.google.com), SIL Open Font License)

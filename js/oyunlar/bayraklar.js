@@ -28,14 +28,6 @@
     ], (secim) => oyna(sahne, secim));
   }
 
-  function bayrakResmi(u, sinif) {
-    const img = Z.el("img", { class: sinif, src: bayrakAdresi(u.kod), alt: "Bir ülke bayrağı", draggable: "false" });
-    img.addEventListener("error", () => {
-      img.replaceWith(Z.el("div", { class: "soru-ust-yazi" }, "⚠️ Bayrak yüklenemedi. İnternet bağlantını kontrol et."));
-    }, { once: true });
-    return img;
-  }
-
   function oyna(sahne, secim) {
     const havuz = VERI.ulkeler.filter((u) => VERI.kitaUyar(u, secim.kita));
     const sorular = Z.akilliSec(tanim.id, havuz, Math.min(10, havuz.length), (u) => u.ad).map((u) => {
@@ -43,12 +35,12 @@
       const kaynak = ayniKita.length >= 3 ? ayniKita : VERI.ulkeler.filter((x) => x !== u);
       return {
         ust: "Bu bayrak hangi ülkenin?",
-        dugum: bayrakResmi(u, "soru-bayrak"),
+        resim: { src: bayrakAdresi(u.kod), alt: "Bir ülke bayrağı", class: "soru-bayrak" },
         secenekler: Z.secenekler(u.ad, kaynak.map((x) => x.ad)),
         cevap: u.ad,
         anahtar: u.ad,
         bilgi: (u.not ? u.not + " " : "") + "Başkenti: " + u.baskent + ".",
-        hataSoru: Z.el("img", {
+        hataSoru: () => Z.el("img", {
           src: bayrakAdresi(u.kod),
           alt: u.ad + " bayrağı",
           style: { height: "18px", verticalAlign: "-3px", borderRadius: "2px", boxShadow: "0 0 0 1px #0002" }

@@ -6,11 +6,11 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#efe5cf",
-  "theme_color": "#efe5cf",
+  "background_color": "#f7f8f5",
+  "theme_color": "#f7f8f5",
   "icons": [
-    { "src": "ikonlar/ikon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "ikonlar/ikon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "ikonlar/ikon-maskeli-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "ikonlar/seyyah-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikonlar/seyyah-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikonlar/seyyah-maskeli-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

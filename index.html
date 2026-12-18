@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Seyyah — Oynayarak Tarih ve Coğrafya</title>
   <meta name="description" content="Tarih ve coğrafyayı oyun oynayarak öğren: başkentler, bayraklar, haritalar, plaka kodları, zaman çizelgesi ve daha fazlası.">
-  <link rel="icon" href="ikonlar/ikon-192.png">
+  <link rel="icon" href="ikonlar/seyyah.svg">
   <link rel="manifest" href="manifest.webmanifest">
   <script>
     /* Gece atlası seçiliyse sayfa açılırken beyaz parlamasın */
@@ -15,30 +15,38 @@
       if (t) document.documentElement.dataset.tema = t;
     } catch (e) {}
   </script>
-  <meta name="theme-color" content="#efe5cf">
-  <link rel="apple-touch-icon" href="ikonlar/apple-touch-icon.png">
+  <meta name="theme-color" content="#f7f8f5">
+  <link rel="apple-touch-icon" href="ikonlar/seyyah-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/oyunlar.css">
 </head>
 <body>
   <header class="ust">
-    <a href="#/" class="logo" aria-label="Ana sayfa">
-      <img class="logo-ikon" src="ikonlar/ikon-192.png" alt="" width="40" height="40">
-      <span class="logo-yazi">Seyyah<em>.</em></span>
-    </a>
-    <div class="oyuncu" id="oyuncu"></div>
-    <button class="ikon-btn yukle-btn" id="yukle-btn" type="button" hidden title="Uygulama olarak yükle" aria-label="Uygulama olarak yükle">📲</button>
-    <button class="ikon-btn" id="tema-btn" type="button" aria-label="Gündüz / gece atlası">🌙</button>
-    <button class="ikon-btn" id="ses-btn" type="button" title="Sesi aç / kapat" aria-label="Sesi aç / kapat">🔊</button>
+    <div class="ust-ic">
+      <a href="#/" class="logo" aria-label="Seyyah ana sayfa">
+        <img src="ikonlar/seyyah.svg" alt="" width="40" height="40">Seyyah
+      </a>
+      <nav class="ana-menu" aria-label="Ana menü">
+        <a href="#/" data-ikon="oyun">Oyunlar</a>
+        <a href="#/oyun/defter" data-ikon="defter">Seyahat Defteri</a>
+        <a href="#/oyun/duello" data-ikon="duello">Düello</a>
+      </nav>
+      <a href="#/oyun/defter" class="oyuncu" id="oyuncu"></a>
+      <div class="ayarlar">
+        <button class="ikon-btn" id="yukle-btn" type="button" hidden title="Uygulama olarak yükle" aria-label="Uygulama olarak yükle"></button>
+        <button class="ikon-btn" id="tema-btn" type="button" aria-label="Açık veya koyu tema"></button>
+        <button class="ikon-btn" id="ses-btn" type="button" title="Sesi aç / kapat" aria-label="Sesi aç / kapat"></button>
+      </div>
+    </div>
   </header>
 
   <main id="sahne" class="sahne"></main>
 
   <footer class="alt">
-    Seyyahın Atlası · Oynayarak öğren · İlerlemen yalnızca bu tarayıcıda saklanır
+    Seyyah · İlerlemen bu tarayıcıda saklanır. <a href="#/oyun/defter">Yedek al</a>
   </footer>
 
   <!-- Veriler -->

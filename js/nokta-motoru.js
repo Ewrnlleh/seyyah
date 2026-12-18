@@ -73,6 +73,7 @@
     });
 
     function kur(h) {
+      if (!kap.isConnected) return;
       const gorunum = tr ? H.bolgeKutusu(TR_KUTU, h.proj, 0) : ayar.kutu ? H.bolgeKutusu(ayar.kutu, h.proj) : h.dunya;
       const svg = Z.svg("svg", { role: "img", "aria-label": "Harita" });
       const ulkeKatmani = Z.svg("g");

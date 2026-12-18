@@ -236,13 +236,20 @@
 
   /* ---------- Yakınlaştırma ve kaydırma ----------
      Tekerlek: yakınlaştır · Sürükle: kaydır · +/−/⟲ düğmeleri */
-  H.yakinlastirma = function (svg, kap, temel) {
+  H.yakinlastirma = function (svg, kap, temel, yatayKaydir = false) {
     let vb = Object.assign({}, temel);
     const enKucukGenislik = temel.w / 16;
     const uygula = () => svg.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
     const sinirla = () => {
       vb.x = Math.max(temel.x, Math.min(vb.x, temel.x + temel.w - vb.w));
-      vb.y = Math.max(temel.y, Math.min(vb.y, temel.y + temel.h - vb.h));
+      vb.y = vb.h > temel.h ? temel.y + (temel.h - vb.h) / 2
+        : Math.max(temel.y, Math.min(vb.y, temel.y + temel.h - vb.h));
+    };
+    const ortala = (k) => {
+      vb.x = k.x + (k.w - vb.w) / 2;
+      vb.y = k.y + (k.h - vb.h) / 2;
+      sinirla();
+      uygula();
     };
     const olcekle = (kat, cx, cy) => {
       const yeniW = Math.min(temel.w, Math.max(enKucukGenislik, vb.w * kat));
@@ -323,12 +330,26 @@
     const dugme = (yazi, baslik, fn) =>
       Z.el("button", { type: "button", title: baslik, "aria-label": baslik, onclick: fn }, yazi);
     kap.appendChild(Z.el("div", { class: "harita-kontrol" },
+      yatayKaydir ? Z.el("span", { class: "kaydir-ipucu" }, "↔ Sürükle") : null,
       dugme("+", "Yakınlaştır", () => merkezdenOlcekle(0.7)),
       dugme("−", "Uzaklaştır", () => merkezdenOlcekle(1.4)),
-      dugme("⟲", "Tüm harita", () => { vb = Object.assign({}, temel); uygula(); })));
+      dugme("⟲", "Tüm harita", () => {
+        vb.h *= temel.w / vb.w;
+        vb.w = temel.w;
+        ortala(temel);
+      })));
 
     uygula();
+    // Dar ekranda dünya yüksekliğini koru. Kıtalar arasında yatay kaydırılabilir.
+    if (yatayKaydir) {
+      const oran = svg.clientWidth / svg.clientHeight;
+      if (oran > 0 && oran < temel.w / temel.h) {
+        vb.w = temel.h * oran;
+        ortala(temel);
+      }
+    }
     return {
+      ortala,
       olcek: () => vb.w / temel.w,
       temelDegistir(yeni) {
         temel = Object.assign({}, yeni);

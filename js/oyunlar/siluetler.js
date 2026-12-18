@@ -87,10 +87,12 @@
   }
 
   function oyna(sahne, secim) {
-    sahne.replaceChildren(Z.oyunUst(tanim).kok,
+    const ust = Z.oyunUst(tanim);
+    sahne.replaceChildren(ust.kok,
       Z.el("div", { class: "harita-yukleniyor" }, "🧩 Silüetler hazırlanıyor…"));
 
     hazirla().then((sekiller) => {
+      if (!sahne.contains(ust.kok)) return;
       const uygun = VERI.ulkeler.filter((u) => sekiller.has(u.ad));
       const havuz = uygun.filter((u) => VERI.kitaUyar(u, secim.kita));
       const sorular = Z.akilliSec(tanim.id, havuz, Math.min(10, havuz.length), (u) => u.ad).map((u) => {
@@ -114,6 +116,7 @@
         tekrar: () => oyna(sahne, secim)
       });
     }).catch(() => {
+      if (!sahne.contains(ust.kok)) return;
       sahne.replaceChildren(Z.oyunUst(tanim).kok, Z.el("div", { class: "harita-yukleniyor" },
         "⚠️ Harita verisi yüklenemedi. İnternet bağlantını kontrol edip ",
         Z.el("button", { class: "btn", type: "button", onclick: () => oyna(sahne, secim) }, "tekrar dene")));
